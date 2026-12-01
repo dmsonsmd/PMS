@@ -10,7 +10,7 @@
         body { background-color: var(--bg); margin: 0; padding: 24px; color: var(--text-dark); }
         .container { max-width: 1250px; margin: auto; }
         
-        .header-box { background: var(--card-bg); padding: 18px 24px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+        .header-box { background: var(--card-bg); padding: 18px 24px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
         .header-box h2 { margin: 0; font-size: 20px; font-weight: 700; color: var(--text-dark); }
         .clock { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
         
@@ -23,6 +23,22 @@
         .tab-btn { border: none; background: transparent; padding: 8px 16px; border-radius: 24px; font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: all 0.2s; }
         .tab-btn.active { background: #ffffff; color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.08); font-weight: 700; }
 
+        /* Search Bar */
+        .search-bar {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+        }
+        .search-bar input { flex: 1; border: none; outline: none; font-size: 14px; color: var(--text-dark); background: transparent; }
+        .search-clear-btn { background: #edf2f7; border: none; border-radius: 6px; padding: 6px 12px; font-size: 12px; font-weight: 600; color: var(--text-muted); cursor: pointer; display: none; }
+        .search-clear-btn:hover { background: #e2e8f0; color: var(--text-dark); }
+
         .table-card { background: var(--card-bg); border-radius: 10px; border: 1px solid var(--border); overflow: hidden; margin-bottom: 24px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
         .table-responsive { max-height: 300px; overflow-y: auto; }
         table.master-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
@@ -31,8 +47,11 @@
         table.master-table tr:hover td { background-color: #f1f5f9; }
         table.master-table tr.selected td { background-color: var(--primary-light); font-weight: 600; color: var(--primary); }
 
+        .badge-no-insp { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; padding: 3px 8px; border-radius: 12px; font-size: 11.5px; font-weight: 700; }
+        .badge-insp { background: #ebf8ff; color: #2b6cb0; border: 1px solid #bee3f8; padding: 3px 8px; border-radius: 12px; font-size: 11.5px; font-weight: 700; }
+
         .review-card { background: var(--card-bg); border-radius: 10px; border: 1px solid var(--border); padding: 24px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); display: none; }
-        .section-title { font-size: 16px; font-weight: 700; margin-bottom: 20px; border-bottom: 1px solid #edf2f7; padding-bottom: 10px; display: flex; justify-content: space-between; align-items: center; color: var(--primary); }
+        .section-title { font-size: 16px; font-weight: 700; margin-bottom: 20px; border-bottom: 1px solid #edf2f7; padding-bottom: 10px; display: flex; justify-content: space-between; align-items: center; color: var(--primary); flex-wrap: wrap; gap: 10px; }
 
         .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 20px; }
         .stat-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 12px 16px; }
@@ -40,16 +59,19 @@
         .stat-box .stat-val { font-size: 14.5px; font-weight: 700; color: var(--text-dark); word-break: break-word; }
         .stat-box.highlight { background: #fff5f5; border-color: #feb2b2; }
         .stat-box.highlight .stat-val { color: #c53030; }
+        .stat-box.direct-box { background: #fffbeb; border-color: #fde68a; }
+        .stat-box.direct-box .stat-val { color: #b45309; }
 
-        .link-btn { display: inline-flex; align-items: center; gap: 6px; color: var(--primary); font-weight: 600; font-size: 13px; text-decoration: none; padding: 8px 12px; background: var(--primary-light); border-radius: 6px; margin-right: 8px; margin-bottom: 8px;}
+        .link-btn { display: inline-flex; align-items: center; gap: 6px; color: var(--primary); font-weight: 600; font-size: 13px; text-decoration: none; padding: 8px 12px; background: var(--primary-light); border-radius: 6px; margin-right: 8px; margin-bottom: 4px; }
         .link-btn:hover { text-decoration: underline; }
         .no-doc { color: #a0aec0; font-size: 13px; }
 
-        .item-row { background: #ffffff; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 16px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.02);}
-        .item-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;}
+        .item-row { background: #ffffff; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 16px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.02); }
+        .item-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
         
-        .item-info { display: flex; align-items: center; gap: 12px; font-size: 14px; }
+        .item-info { display: flex; align-items: center; gap: 12px; font-size: 14px; flex-wrap: wrap; }
         .tag { background: #e2e8f0; padding: 4px 8px; border-radius: 4px; font-weight: 600; font-size: 12px; }
+        .tag-id { background: #0f172a; color: #ffffff; }
         .tag-grade { background: #ebf8ff; color: #2b6cb0; border: 1px solid #bee3f8; }
         .tag-make { background: #f0fff4; color: #2f855a; border: 1px solid #c6f6d5; }
         .tag-qty { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; }
@@ -59,12 +81,12 @@
         .pieces-input:disabled { background: #e2e8f0; cursor: not-allowed; }
         
         .plate-inputs-container { margin-top: 16px; padding-top: 16px; border-top: 1px dashed #cbd5e0; display: none; }
-        .plate-row { display: flex; gap: 12px; margin-bottom: 12px; align-items: center; }
-        .plate-row input[type="text"] { flex: 1; padding: 8px; border: 1px solid #cbd5e0; border-radius: 4px; font-size: 13px; }
+        .plate-row { display: flex; gap: 12px; margin-bottom: 12px; align-items: center; flex-wrap: wrap; }
+        .plate-row input[type="text"] { flex: 1; min-width: 140px; padding: 8px; border: 1px solid #cbd5e0; border-radius: 4px; font-size: 13px; }
         
         input[type="checkbox"] { transform: scale(1.3); cursor: pointer; }
 
-        .btn-container { display: flex; gap: 14px; margin-top: 20px;}
+        .btn-container { display: flex; gap: 14px; margin-top: 20px; }
         .btn-action { flex: 1; padding: 14px; border: none; border-radius: 8px; font-size: 14.5px; font-weight: 700; cursor: pointer; transition: opacity 0.2s; }
         .btn-sheet { background-color: var(--primary); color: #fff; }
         .btn-whatsapp { background-color: #25D366; color: #fff; }
@@ -96,22 +118,30 @@
         </div>
     </div>
 
+    <!-- Search Bar -->
+    <div class="search-bar">
+        <span>🔍</span>
+        <input type="text" id="godownSearchInput" placeholder="Search by Order ID, PO Number, Client Name, Sales Person, Inspector / NO-INSPECTION, Heat, or Plate..." oninput="handleSearch()">
+        <button type="button" id="searchClearBtn" class="search-clear-btn" onclick="clearSearch()">✕ Clear</button>
+    </div>
+
     <!-- Master Table -->
     <div class="table-card">
         <div class="table-responsive">
             <table class="master-table">
                 <thead>
                     <tr id="tableHeaders">
-                        <th>Planning Date</th>
+                        <th>Plan / Delivery Date</th>
+                        <th>Order ID</th>
                         <th>PO Number</th>
                         <th>Client Name</th>
                         <th>Sales Person</th>
-                        <th>Inspector Name</th>
+                        <th>Inspection Status</th>
                         <th>Items Count</th>
                     </tr>
                 </thead>
                 <tbody id="ordersTableBody">
-                    <tr><td colspan="6" class="empty-hint">Loading godown orders...</td></tr>
+                    <tr><td colspan="7" class="empty-hint">Loading godown orders...</td></tr>
                 </tbody>
             </table>
         </div>
@@ -125,20 +155,20 @@
         </div>
 
         <div class="stats-grid">
-            <div class="stat-box highlight">
-                <div class="stat-label">Planning Date</div>
+            <div class="stat-box highlight" id="planStatBox">
+                <div class="stat-label" id="dispPlanLabel">Planning Date</div>
                 <div class="stat-val" id="dispPlanInfo">-</div>
             </div>
             <div class="stat-box">
-                <div class="stat-label">PO Number & Date</div>
+                <div class="stat-label">Order ID / PO & Date</div>
                 <div class="stat-val" id="dispPoInfo">-</div>
             </div>
             <div class="stat-box">
                 <div class="stat-label">Client Name</div>
                 <div class="stat-val" id="dispClient">-</div>
             </div>
-            <div class="stat-box">
-                <div class="stat-label">Inspector Name</div>
+            <div class="stat-box" id="inspStatBox">
+                <div class="stat-label">Inspector / Routing</div>
                 <div class="stat-val" id="dispInspector">-</div>
             </div>
         </div>
@@ -158,14 +188,12 @@
 </div>
 
 <script>
-    // ⚠️ PASTE YOUR ACTIVE GODOWN APPS SCRIPT DEPLOYMENT URL HERE
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbysFASQGsGLpkiLRx-IdvrULJeehoxLo38vkhciABDY-lAN9I1z0tMEqa9CObkX5xSoZA/exec";
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxHswrFJG4w4e9fYuCXpvOJn8uC5-mnIaGOntyp-_IzMDC-rlEYF45qXJdXDvUMeSbxZg/exec";
 
     let pendingOrders = [];
     let completedOrders = [];
     let currentTab = "pending";
     let selectedOrder = null;
-    let selectedIndex = -1;
 
     function updateClock() { document.getElementById('liveClock').textContent = new Date().toLocaleString(); }
     setInterval(updateClock, 1000); updateClock();
@@ -184,10 +212,9 @@
         fetch(WEB_APP_URL)	
             .then(res => res.json())
             .then(data => {
-                // ✅ ERROR CATCHER: This will pop up an alert if the IDs are wrong or missing!
                 if (data.error) {
                     alert("⚠️ Google Server Error:\n" + data.error);
-                    document.getElementById('ordersTableBody').innerHTML = `<tr><td colspan="6" style="color:red; font-weight:bold; text-align:center;">Backend Error: ${data.error}</td></tr>`;
+                    document.getElementById('ordersTableBody').innerHTML = `<tr><td colspan="7" style="color:red; font-weight:bold; text-align:center;">Backend Error: ${data.error}</td></tr>`;
                     return;
                 }
                 
@@ -197,8 +224,8 @@
                 document.getElementById('completedCount').textContent = completedOrders.length;
                 renderTable();
             })
-            .catch(err => {
-                document.getElementById('ordersTableBody').innerHTML = `<tr><td colspan="6" style="color:red; text-align:center;">Failed to connect to Apps Script. Check Web App URL.</td></tr>`;
+            .catch(() => {
+                document.getElementById('ordersTableBody').innerHTML = `<tr><td colspan="7" style="color:red; text-align:center;">Failed to connect to Apps Script. Check Web App URL.</td></tr>`;
             });
     }
 
@@ -209,36 +236,75 @@
         
         const thead = document.getElementById('tableHeaders');
         if (tab === 'completed') {
-            thead.innerHTML = `<th>Date Processed</th><th>PO Number</th><th>Client Name</th><th>Heats Logged</th><th>Plates Logged</th><th>Filled By</th>`;
+            thead.innerHTML = `<th>Date Processed</th><th>Order ID</th><th>PO Number</th><th>Client Name</th><th>Heats Logged</th><th>Plates Logged</th><th>Filled By</th>`;
         } else {
-            thead.innerHTML = `<th>Planning Date</th><th>PO Number</th><th>Client Name</th><th>Sales Person</th><th>Inspector Name</th><th>Items Count</th>`;
+            thead.innerHTML = `<th>Plan / Delivery Date</th><th>Order ID</th><th>PO Number</th><th>Client Name</th><th>Sales Person</th><th>Inspection Status</th><th>Items Count</th>`;
         }
         resetWorkspace();
         renderTable();
     }
 
+    function handleSearch() {
+        const q = document.getElementById('godownSearchInput').value.trim();
+        document.getElementById('searchClearBtn').style.display = q ? 'inline-block' : 'none';
+        renderTable();
+    }
+
+    function clearSearch() {
+        document.getElementById('godownSearchInput').value = '';
+        document.getElementById('searchClearBtn').style.display = 'none';
+        renderTable();
+    }
+
+    function getFilteredList() {
+        const list = currentTab === 'pending' ? pendingOrders : completedOrders;
+        const q = document.getElementById('godownSearchInput').value.trim().toLowerCase();
+        if (!q) return list;
+
+        return list.filter(order => {
+            const haystack = [
+                order.orderId || "",
+                order.poNumber || "",
+                order.client || "",
+                order.salesPerson || "",
+                order.inspectorName || "",
+                order.heatNumbers || "",
+                order.plateNumbers || "",
+                order.filledBy || ""
+            ].join(" ").toLowerCase();
+            return haystack.includes(q);
+        });
+    }
+
     function renderTable() {
         const tbody = document.getElementById('ordersTableBody');
-        const list = currentTab === 'pending' ? pendingOrders : completedOrders;
+        const list = getFilteredList();
 
         if (list.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="6" class="empty-hint">No ${currentTab} godown orders found.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="7" class="empty-hint">No matching ${currentTab} godown orders found.</td></tr>`;
             return;
         }
 
         tbody.innerHTML = '';
         list.forEach((order, index) => {
             const tr = document.createElement('tr');
+            if (selectedOrder && selectedOrder === order) tr.classList.add('selected');
             
             if (currentTab === 'pending') {
                 const count = (order.itemList || []).length || 1;
                 const badge = index === 0 ? `<span class="priority-badge">NEXT</span>` : "";
+                const isNoInsp = (order.inspectorName || "").toUpperCase() === "NO-INSPECTION";
+                const inspBadge = isNoInsp
+                    ? `<span class="badge-no-insp">⚡ NO-INSPECTION</span>`
+                    : `<span class="badge-insp">${order.inspectorName || "-"}</span>`;
+
                 tr.innerHTML = `
                     <td><b>${order.planningDate || "-"}</b> ${badge}</td>
+                    <td><b>${order.orderId || "-"}</b></td>
                     <td><b>${order.poNumber || "-"}</b></td>
                     <td>${order.client}</td>
                     <td>${order.salesPerson}</td>
-                    <td>${order.inspectorName || "-"}</td>
+                    <td>${inspBadge}</td>
                     <td><span style="background: #e2e8f0; padding: 2px 8px; border-radius: 12px; font-weight:700;">${count}</span></td>
                 `;
             } else {
@@ -250,6 +316,7 @@
                 const renderTime = (order.timestamp || "-").toString().split(' ')[0] || order.timestamp;
                 tr.innerHTML = `
                     <td><b>${renderTime}</b></td>
+                    <td><b>${order.orderId || "-"}</b></td>
                     <td><b>${order.poNumber || "-"}</b></td>
                     <td>${order.client}</td>
                     <td>${heats}</td>
@@ -258,36 +325,51 @@
                 `;
             }
             
-            tr.onclick = () => selectRow(index, tr);
+            tr.onclick = () => selectOrder(order, tr);
             tbody.appendChild(tr);
         });
     }
 
-    function selectRow(index, rowEl) {
+    function selectOrder(order, rowEl) {
         document.querySelectorAll('#ordersTableBody tr').forEach(r => r.classList.remove('selected'));
         rowEl.classList.add('selected');
 
-        selectedIndex = index;
-        const list = currentTab === 'pending' ? pendingOrders : completedOrders;
-        selectedOrder = list[index];
+        selectedOrder = order;
         document.getElementById('processingForm').style.display = 'block';
 
-        document.getElementById('dispPlanInfo').textContent = selectedOrder.planningDate || "-";
-        document.getElementById('dispPoInfo').textContent = `${selectedOrder.poNumber || "-"} (${selectedOrder.poDate || "-"})`;
-        document.getElementById('dispClient').textContent = selectedOrder.client;
-        document.getElementById('dispInspector').textContent = selectedOrder.inspectorName || "-";
+        const isNoInsp = (order.inspectorName || "").toUpperCase() === "NO-INSPECTION";
+        const planBox = document.getElementById('planStatBox');
+        const inspBox = document.getElementById('inspStatBox');
+
+        if (isNoInsp) {
+            document.getElementById('dispPlanLabel').textContent = "Target Delivery Date";
+            planBox.classList.remove('highlight');
+            planBox.classList.add('direct-box');
+            inspBox.classList.add('direct-box');
+            document.getElementById('dispInspector').textContent = "NO-INSPECTION (Direct)";
+        } else {
+            document.getElementById('dispPlanLabel').textContent = "Planning Date";
+            planBox.classList.remove('direct-box');
+            planBox.classList.add('highlight');
+            inspBox.classList.remove('direct-box');
+            document.getElementById('dispInspector').textContent = order.inspectorName || "-";
+        }
+
+        document.getElementById('dispPlanInfo').textContent = order.planningDate || "-";
+        document.getElementById('dispPoInfo').textContent = `${order.orderId ? order.orderId + ' • ' : ''}${order.poNumber || "-"} (${order.poDate || "-"})`;
+        document.getElementById('dispClient').textContent = order.client;
 
         const itpContainer = document.getElementById('itpLinksContainer');
         itpContainer.innerHTML = ''; 
         
-        if (selectedOrder.poDocLink && selectedOrder.poDocLink.toString().startsWith("http")) {
+        if (order.poDocLink && order.poDocLink.toString().startsWith("http")) {
             const poBtn = document.createElement('a');
-            poBtn.href = selectedOrder.poDocLink; poBtn.target = "_blank"; poBtn.className = "link-btn";
+            poBtn.href = order.poDocLink; poBtn.target = "_blank"; poBtn.className = "link-btn";
             poBtn.textContent = `📄 PO Document`;
             itpContainer.appendChild(poBtn);
         }
 
-        const rawLinks = (selectedOrder.itpFileLink || "").toString();
+        const rawLinks = (order.itpFileLink || "").toString();
         if (rawLinks !== "-" && rawLinks !== "None" && rawLinks !== "") {
             const urls = rawLinks.split(',').map(url => url.trim()).filter(url => url.startsWith("http"));
             urls.forEach((url, i) => {
@@ -297,7 +379,11 @@
                 itpContainer.appendChild(btn);
             });
         }
-        if (itpContainer.children.length === 0) itpContainer.innerHTML = `<span class="no-doc">No files attached</span>`;
+        if (itpContainer.children.length === 0) {
+            itpContainer.innerHTML = isNoInsp
+                ? `<span class="no-doc">ITP Not Required (Direct to Godown)</span>`
+                : `<span class="no-doc">No files attached</span>`;
+        }
 
         const container = document.getElementById('itemsContainer');
         container.innerHTML = '';
@@ -306,10 +392,11 @@
             document.getElementById('btnSave').style.display = 'block';
             document.getElementById('btnWhatsApp').style.display = 'none';
 
-            selectedOrder.itemList.forEach((item, i) => {
-                let remPcs = parseInt(item.remainingPcs);
+            order.itemList.forEach((item, i) => {
+                let remPcs = parseInt(item.remainingPcs, 10);
                 if (isNaN(remPcs) || remPcs < 1) remPcs = 999; 
                 let remText = remPcs === 999 ? "Unlimited" : `${remPcs} remaining`;
+                let itemIdTag = item.itemId ? `<span class="tag tag-id">${item.itemId}</span>` : "";
 
                 const itemBox = document.createElement('div');
                 itemBox.className = 'item-row';
@@ -317,6 +404,7 @@
                     <div class="item-header">
                         <div class="item-info">
                             <input type="checkbox" class="item-select-cb" data-index="${i}" onchange="toggleItemSelection(this, ${i})">
+                            ${itemIdTag}
                             <b>${item.size}</b>
                             <span class="tag tag-qty">Qty: ${item.qty}</span>
                             <span class="tag tag-grade">${item.grade}</span>
@@ -336,16 +424,16 @@
             document.getElementById('btnSave').style.display = 'none';
             document.getElementById('btnWhatsApp').style.display = 'block';
             
-            const heats = (selectedOrder.heatNumbers || "").toString().split(',');
-            const plates = (selectedOrder.plateNumbers || "").toString().split(',');
-            const photos = (selectedOrder.photos || "").toString().split(',').map(u => u.trim());
+            const heats = (order.heatNumbers || "").toString().split(',');
+            const plates = (order.plateNumbers || "").toString().split(',');
+            const photos = (order.photos || "").toString().split(',').map(u => u.trim());
 
             let completedHtml = `<div style="margin-bottom: 15px; font-weight: bold; color: #2b6cb0;">Processed items in this log:</div>`;
             
-            for(let i=0; i<Math.max(heats.length, plates.length); i++) {
+            for (let i = 0; i < Math.max(heats.length, plates.length); i++) {
                 const hVal = heats[i] ? heats[i].trim() : '-';
                 const pVal = plates[i] ? plates[i].trim() : '-';
-                if(hVal === "-" && pVal === "-") continue;
+                if (hVal === "-" && pVal === "-") continue;
 
                 let photoLink = "";
                 if (photos[i] && photos[i].startsWith("http")) {
@@ -384,7 +472,7 @@
 
     function generatePlateInputs(index, val, maxPcs) {
         const container = document.getElementById(`plates_container_${index}`);
-        const qty = parseInt(val);
+        const qty = parseInt(val, 10);
         
         container.innerHTML = '';
         
@@ -416,7 +504,6 @@
 
     function resetWorkspace() {
         selectedOrder = null;
-        selectedIndex = -1;
         document.getElementById('processingForm').style.display = 'none';
         document.querySelectorAll('#ordersTableBody tr').forEach(r => r.classList.remove('selected'));
     }
@@ -450,7 +537,7 @@
         try {
             for (let cb of checkboxes) {
                 let idx = cb.dataset.index;
-                let pieces = parseInt(document.getElementById(`pieces_${idx}`).value);
+                let pieces = parseInt(document.getElementById(`pieces_${idx}`).value, 10);
                 
                 if (!pieces || pieces < 1 || isNaN(pieces)) throw new Error("Please enter valid quantities for selected items.");
 
@@ -472,6 +559,7 @@
                 }
 
                 processedItems.push({
+                    itemId: selectedOrder.itemList[idx].itemId || "",
                     size: selectedOrder.itemList[idx].size,
                     grade: selectedOrder.itemList[idx].grade,
                     make: selectedOrder.itemList[idx].make,
@@ -481,6 +569,7 @@
             }
 
             const orderRecord = {
+                orderId: selectedOrder.orderId || "",
                 poNumber: selectedOrder.poNumber,
                 client: selectedOrder.client,
                 poDate: selectedOrder.poDate,
@@ -491,7 +580,7 @@
                 inspectorName: selectedOrder.inspectorName
             };
 
-            await fetch(WEB_APP_URL, {
+            const response = await fetch(WEB_APP_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({ 
@@ -501,8 +590,11 @@
                 })
             });
 
+            const resText = await response.text();
+            if (resText.includes("Error")) throw new Error(resText);
+
             statusMsg.style.color = "#38a169"; statusMsg.textContent = "Godown Logs Saved Successfully!";
-            setTimeout(() => { location.reload(); }, 2000);
+            setTimeout(() => { location.reload(); }, 1500);
 
         } catch (error) {
             statusMsg.style.color = "#e53e3e"; statusMsg.textContent = error.message;
@@ -510,9 +602,10 @@
         }
     }
 
-   function shareWhatsApp() {
+    function shareWhatsApp() {
         if (!selectedOrder) return;
         let msg = `*🏭 Godown Material Processed*\n_${selectedOrder.timestamp}_\n\n`;
+        if (selectedOrder.orderId) msg += `*🆔 Order ID:* ${selectedOrder.orderId}\n`;
         msg += `*PO Number:* ${selectedOrder.poNumber || "-"}\n`;
         msg += `*Client Name:* ${selectedOrder.client}\n`;
         msg += `*Godown Person:* ${selectedOrder.filledBy}\n\n`;
@@ -522,7 +615,7 @@
         const photos = (selectedOrder.photos || "").toString().split(',').map(u => u.trim());
         
         let validPieces = 0;
-        for(let i = 0; i < Math.max(heats.length, plates.length); i++) {
+        for (let i = 0; i < Math.max(heats.length, plates.length); i++) {
             if ((heats[i] && heats[i].trim() !== "-") || (plates[i] && plates[i].trim() !== "-")) {
                 validPieces++;
             }
@@ -530,11 +623,11 @@
 
         msg += `*📦 Items Processed (${validPieces}):*\n`;
         
-        for(let i = 0; i < Math.max(heats.length, plates.length); i++) {
+        for (let i = 0; i < Math.max(heats.length, plates.length); i++) {
             const hVal = heats[i] ? heats[i].trim() : '-';
             const pVal = plates[i] ? plates[i].trim() : '-';
             
-            if(hVal === "-" && pVal === "-") continue;
+            if (hVal === "-" && pVal === "-") continue;
 
             msg += `\n*Piece #${i+1}:*\n`;
             msg += `• Heat: ${hVal} | Plate: ${pVal}\n`;
