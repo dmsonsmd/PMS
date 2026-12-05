@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab Testing & Certification</title>
+    <style>
+        :root {
+            --primary: #6b46c1;
+            --primary-light: #f3e8ff;
+            --bg: #f4f6f8;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --text-dark: #1a202c;
+            --text-muted: #4a5568;
+        }
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+        body { background-color: var(--bg); margin: 0; padding: 24px; color: var(--text-dark); }
+        .container { max-width: 1300px; margin: auto; }
+
+        .header-box {
+            background: var(--card-bg);
+            padding: 18px 24px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            margin-bottom: 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .header-box h2 { margin: 0; font-size: 20px; font-weight: 700; color: var(--text-dark); }
+
+        .controls-right { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+        .user-tag-box {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: #edf2f7;
+            padding: 6px 12px;
+            border-radius: 20px;
+            border: 1px solid #cbd5e0;
+        }
+        .user-tag-box label { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+        .user-tag-box input {
+            border: none;
+            background: transparent;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--primary);
+            width: 140px;
+            outline: none;
+        }
+
+        .tab-group { display: flex; gap: 8px; background: #f1f5f9; padding: 4px; border-radius: 28px; }
+        .tab-btn {
+            border: none;
+            background: transparent;
+            padding: 8px 16px;
+            border-radius: 24px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .tab-btn.active {
+            background: #ffffff;
+            color: var(--primary);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+            font-weight: 700;
+        }
+
+        .search-bar {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+        }
+        .search-bar input { flex: 1; border: none; outline: none; font-size: 14px; color: var(--text-dark); background: transparent; }
+        .search-clear-btn {
+            background: #edf2f7;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: none;
+        }
+        .search-clear-btn:hover { background: #e2e8f0; color: var(--text-dark); }
+
+        .table-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            overflow-x: auto;
+            margin-bottom: 24px;
+        }
+        table.master-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
+        table.master-table th {
+            background: #f8fafc;
+            color: var(--text-muted);
+            padding: 12px 14px;
+            border-bottom: 2px solid var(--border);
+            text-transform: uppercase;
+            font-size: 11.5px;
+            white-space: nowrap;
+        }
+        table.master-table td { padding: 12px 14px; border-bottom: 1px solid var(--border); cursor: pointer; }
+        table.master-table tr:hover td { background-color: #f8fafc; }
+        table.master-table tr.selected td { background-color: var(--primary-light); font-weight: 600; }
+
+        .badge { padding: 3px 9px; border-radius: 12px; font-size: 11.5px; font-weight: 700; display: inline-block; white-space: nowrap; }
+        .badge-testing { background: #f3e8ff; color: #6b46c1; border: 1px solid #d6bcfa; }
+        .badge-both { background: #ebf8ff; color: #2b6cb0; border: 1px solid #bee3f8; }
+        .badge-pass { background: #def7ec; color: #03543f; border: 1px solid #bcf0da; }
+        .badge-pending { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+        .badge-fail { background: #fde8e8; color: #9b1c1c; border: 1px solid #f8b4b4; }
+        .badge-muted { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+
+        .review-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            padding: 24px;
+            display: none;
+        }
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            border-bottom: 1px solid #edf2f7;
+            padding-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 13px;
+            text-decoration: none;
+            padding: 8px 12px;
+            background: var(--primary-light);
+            border-radius: 6px;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+        .link-btn:hover { text-decoration: underline; }
+        .link-btn-challan { background: #feebc8; color: #c05621; }
+        .no-doc { color: #a0aec0; font-size: 13px; }
+
+        .item-details-box {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+        }
+        .box-title {
+            font-size: 12.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        table.items-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 820px; }
+        table.items-table th {
+            background: #f8fafc;
+            color: #475569;
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        table.items-table td { padding: 14px; border-bottom: 1px solid #f1f5f9; color: var(--text-dark); vertical-align: middle; }
+
+        .tag-heat {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e0;
+            padding: 5px 9px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 12px;
+            color: #4a5568;
+            white-space: nowrap;
+            display: inline-block;
+        }
+        .tag-plate {
+            background: #ebf8ff;
+            color: #2b6cb0;
+            border: 1px solid #bee3f8;
+            padding: 5px 9px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 12px;
+            white-space: nowrap;
+            display: inline-block;
+        }
+
+        input[type="checkbox"] { cursor: pointer; transform: scale(1.2); }
+
+        .testing-form-box {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e0;
+            padding: 22px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .grid-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 16px; }
+        .grid-row-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 16px; }
+        .grid-row-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-bottom: 16px; }
+        .grid-row:last-child, .grid-row-2:last-child, .grid-row-3:last-child { margin-bottom: 0; }
+
+        .field-group { display: flex; flex-direction: column; }
+        .field-group label { font-size: 11.5px; font-weight: 700; color: #4a5568; margin-bottom: 6px; text-transform: uppercase; }
+        .field-group input, .field-group select, .field-group textarea {
+            padding: 10px 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            font-size: 14px;
+            background: #fff;
+            outline: none;
+        }
+        .field-group input:focus, .field-group select:focus, .field-group textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .email-section-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        .email-section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .email-section-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .email-toggle-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .test-chip {
+            border: 1px solid #d6bcfa;
+            background: #ffffff;
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 16px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .test-chip.active {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+        }
+
+        .btn-container { display: flex; gap: 14px; margin-top: 15px; }
+        .btn-action {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+            color: #fff;
+            background-color: var(--primary);
+            transition: opacity 0.2s;
+        }
+        .btn-action:hover { opacity: 0.9; }
+        .btn-action:disabled { opacity: 0.55; cursor: not-allowed; }
+        .btn-whatsapp { background-color: #25D366; display: none; }
+
+        #statusMsg { text-align: center; font-size: 14px; font-weight: 700; margin-top: 14px; display: none; }
+        .empty-hint { text-align: center; color: var(--text-muted); padding: 30px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-box">
+        <h2>🧪 Lab Testing & Certification</h2>
+        <div class="controls-right">
+            <div class="user-tag-box">
+                <label>Logged By:</label>
+                <input type="text" id="formFilledBy" placeholder="Your Name" autocomplete="name">
+            </div>
+            <div class="tab-group">
+                <button class="tab-btn active" id="tabPending" onclick="switchTab('pending')">Pending Testing (<span id="pendingCount">0</span>)</button>
+                <button class="tab-btn" id="tabCompleted" onclick="switchTab('completed')">Completed / Logs (<span id="completedCount">0</span>)</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="search-bar">
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="Search by Order ID, PO Number, Client, Lab Name, Test Type, Heat, or Plate..." oninput="handleSearch()">
+        <button type="button" id="searchClearBtn" class="search-clear-btn" onclick="clearSearch()">✕ Clear</button>
+    </div>
+
+    <div class="table-card">
+        <table class="master-table">
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>PO Number</th>
+                    <th>Client Name</th>
+                    <th>PO Date</th>
+                    <th>Requirement</th>
+                    <th>Status / Items</th>
+                </tr>
+            </thead>
+            <tbody id="ordersTableBody">
+                <tr><td colspan="6" class="empty-hint">Loading testing orders...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="review-card" id="processingForm">
+        <div class="section-title">
+            <span id="dispTitle">Order Details</span>
+            <span id="dispTypeBadge"></span>
+        </div>
+
+        <div id="docLinksContainer" style="margin-bottom: 18px;"></div>
+
+        <div id="itemsContainer"></div>
+
+        <div id="formSection" class="testing-form-box">
+            <div class="grid-row-2">
+                <div class="field-group">
+                    <label>Testing Lab / Agency Name *</label>
+                    <input type="text" id="formLabName" placeholder="e.g. TCR Engineering, Met-Chem Lab">
+                </div>
+                <div class="field-group">
+                    <label>Test Result / Status *</label>
+                    <select id="formResult" onchange="toggleUploadRequirement()">
+                        <option value="PASS">PASS (Clears from Pending)</option>
+                        <option value="PENDING LAB REPORT">PENDING LAB REPORT (Keeps in Pending)</option>
+                        <option value="HOLD / RETEST">HOLD / RETEST (Keeps in Pending)</option>
+                        <option value="FAIL">FAIL (Keeps in Pending)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid-row">
+                <div class="field-group">
+                    <label>Test Type(s) *</label>
+                    <input type="text" id="formTestType" placeholder="Click chips below or type test names...">
+                    <div class="chip-row" id="testTypeChips">
+                        <button type="button" class="test-chip" onclick="toggleChip(this, 'Chemical')">Chemical</button>
+                        <button type="button" class="test-chip" onclick="toggleChip(this, 'Mechanical / Tensile')">Mechanical / Tensile</button>
+                        <button type="button" class="test-chip" onclick="toggleChip(this, 'Impact')">Impact</button>
+                        <button type="button" class="test-chip" onclick="toggleChip(this, 'Bend')">Bend</button>
+                        <button type="button" class="test-chip" onclick="toggleChip(this, 'UT')">UT</button>
+                        <button type="button" class="test-chip" onclick="toggleChip(this, 'PMI')">PMI</button>
+                        <button type="button" class="test-chip" onclick="toggleChip(this, 'Hardness')">Hardness</button>
+                        <button type="button" class="test-chip" onclick="toggleChip(this, 'IGC')">IGC</button>
+                        <button type="button" class="test-chip" onclick="toggleChip(this, 'HIC / SSC')">HIC / SSC</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sample Sent Date + Challan Upload right beside it -->
+            <div class="grid-row-2">
+                <div class="field-group">
+                    <label>Sample Sent Date</label>
+                    <input type="date" id="formSentDate">
+                </div>
+                <div class="field-group">
+                    <label>Upload Challan (PDF / Image)</label>
+                    <input type="file" id="formChallanUpload" accept="image/*, application/pdf">
+                </div>
+            </div>
+
+            <!-- Testing / Report Date + Lab Report Upload -->
+            <div class="grid-row-2">
+                <div class="field-group">
+                    <label>Testing / Report Date</label>
+                    <input type="date" id="formReportDate">
+                </div>
+                <div class="field-group">
+                    <label id="uploadLabel">Upload Lab Report (PDF / Image) *</label>
+                    <input type="file" id="formUpload" accept="image/*, application/pdf">
+                </div>
+            </div>
+
+            <!-- 3 Email Notification Inputs -->
+            <div class="email-section-box">
+                <div class="email-section-header">
+                    <span class="email-section-title">✉️ Email Notification Details (Sends Full Order, Test, Item &amp; Document Info)</span>
+                    <label class="email-toggle-label">
+                        <input type="checkbox" id="chkSendEmail" checked>
+                        Send Email on Save
+                    </label>
+                </div>
+                <div class="grid-row-3">
+                    <div class="field-group">
+                        <label>Sender's Email (Reply-To / CC)</label>
+                        <input type="email" id="formSenderEmail" placeholder="e.g. qc@dmsonsmetal.com" autocomplete="email">
+                    </div>
+                    <div class="field-group">
+                        <label>Sales Person Email (CC)</label>
+                        <input type="email" id="formSalesEmail" placeholder="e.g. sales@dmsonsmetal.com">
+                    </div>
+                    <div class="field-group">
+                        <label>Testing Lab / Agency Email (To)</label>
+                        <input type="email" id="formLabEmail" placeholder="e.g. lab@tcreng.com">
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-row">
+                <div class="field-group">
+                    <label>Remarks / Notes</label>
+                    <textarea id="formRemarks" rows="2" placeholder="Sample ID, witness details, retest notes..."></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div id="completedSummary" style="display:none; margin-bottom: 20px;"></div>
+
+        <div class="btn-container">
+            <button class="btn-action" id="btnSave" onclick="saveTestingRecord()">Save Testing Record &amp; Send Email</button>
+            <button class="btn-action btn-whatsapp" id="btnWhatsApp" onclick="shareWhatsApp()">WhatsApp Share</button>
+        </div>
+        <div id="statusMsg"></div>
+    </div>
+</div>
+
+<script>
+    // ⚠️ PASTE YOUR DEPLOYED TESTING.GS WEB APP URL HERE
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwfrDaajNlWqcH_26q_rIgUPHzYU547qvbWYAwOOV739Zfrh2inXR8pdx_yZeGDLJ42FQ/exec";
+
+    let pendingOrders = [];
+    let completedOrders = [];
+    let currentTab = "pending";
+    let selectedOrder = null;
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const savedName = localStorage.getItem("testing_filled_by");
+        if (savedName) document.getElementById('formFilledBy').value = savedName;
+
+        const savedSenderEmail = localStorage.getItem("testing_sender_email");
+        if (savedSenderEmail) document.getElementById('formSenderEmail').value = savedSenderEmail;
+
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('formReportDate').value = today;
+
+        if (WEB_APP_URL === "PASTE_YOUR_TESTING_WEB_APP_URL_HERE") {
+            document.getElementById('ordersTableBody').innerHTML =
+                `<tr><td colspan="6" class="empty-hint" style="color:#c53030;">Paste your deployed Testing Apps Script URL into <b>WEB_APP_URL</b> inside Testing.html to load data.</td></tr>`;
+            return;
+        }
+        loadData();
+    });
+
+    document.getElementById('formFilledBy').addEventListener('input', (e) => {
+        localStorage.setItem("testing_filled_by", e.target.value.trim());
+    });
+
+    document.getElementById('formSenderEmail').addEventListener('input', (e) => {
+        localStorage.setItem("testing_sender_email", e.target.value.trim());
+    });
+
+    document.getElementById('chkSendEmail').addEventListener('change', (e) => {
+        document.getElementById('btnSave').textContent = e.target.checked
+            ? "Save Testing Record & Send Email"
+            : "Save Testing Record";
+    });
+
+    function loadData() {
+        fetch(WEB_APP_URL)
+            .then(res => res.json())
+            .then(data => {
+                if (data.error) {
+                    document.getElementById('ordersTableBody').innerHTML =
+                        `<tr><td colspan="6" style="color:red; text-align:center; padding:24px;">Server Error: ${data.error}</td></tr>`;
+                    return;
+                }
+                pendingOrders = data.pending || [];
+                completedOrders = data.completed || [];
+                document.getElementById('pendingCount').textContent = pendingOrders.length;
+                document.getElementById('completedCount').textContent = completedOrders.length;
+                renderTable();
+            })
+            .catch(() => {
+                document.getElementById('ordersTableBody').innerHTML =
+                    `<tr><td colspan="6" style="color:red; text-align:center; padding:24px;">Failed to load data. Check your deployment URL and access permissions.</td></tr>`;
+            });
+    }
+
+    function switchTab(tab) {
+        currentTab = tab;
+        document.getElementById('tabPending').classList.toggle('active', tab === 'pending');
+        document.getElementById('tabCompleted').classList.toggle('active', tab === 'completed');
+        selectedOrder = null;
+        document.getElementById('processingForm').style.display = 'none';
+        renderTable();
+    }
+
+    function handleSearch() {
+        const q = document.getElementById('searchInput').value.trim();
+        document.getElementById('searchClearBtn').style.display = q ? 'inline-block' : 'none';
+        renderTable();
+    }
+
+    function clearSearch() {
+        document.getElementById('searchInput').value = '';
+        document.getElementById('searchClearBtn').style.display = 'none';
+        renderTable();
+    }
+
+    function getFilteredList() {
+        const list = currentTab === 'pending' ? pendingOrders : completedOrders;
+        const q = document.getElementById('searchInput').value.trim().toLowerCase();
+        if (!q) return list;
+
+        return list.filter(ord => {
+            const itemsTxt = (ord.itemList || []).map(it =>
+                `${it.itemId || ""} ${it.size || ""} ${it.grade || ""} ${it.heat || ""} ${it.plate || ""}`
+            ).join(" ");
+            const hay = [
+                ord.orderId || "",
+                ord.poNumber || "",
+                ord.client || "",
+                ord.inspectionType || "",
+                ord.labName || "",
+                ord.testType || "",
+                ord.testResult || "",
+                itemsTxt
+            ].join(" ").toLowerCase();
+            return hay.includes(q);
+        });
+    }
+
+    function getResultBadge(status) {
+        const s = (status || "").toUpperCase();
+        if (s === "PASS") return `<span class="badge badge-pass">✅ PASS</span>`;
+        if (s === "FAIL") return `<span class="badge badge-fail">❌ FAIL</span>`;
+        if (s.includes("HOLD") || s.includes("RETEST")) return `<span class="badge badge-fail">⚠️ ${s}</span>`;
+        if (s.includes("PENDING")) return `<span class="badge badge-pending">⏳ ${s}</span>`;
+        return `<span class="badge badge-muted">Not Started</span>`;
+    }
+
+    function getTypeBadge(inspType) {
+        const t = (inspType || "").toUpperCase();
+        if (t.includes("INSPECTION") && t.includes("TESTING")) {
+            return `<span class="badge badge-both">INSPECTION & TESTING</span>`;
+        }
+        return `<span class="badge badge-testing">${inspType || "TESTING"}</span>`;
+    }
+
+    function renderTable() {
+        const tbody = document.getElementById('ordersTableBody');
+        const list = getFilteredList();
+
+        if (list.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" class="empty-hint">No ${currentTab} testing records found.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = '';
+        list.forEach(order => {
+            const tr = document.createElement('tr');
+            if (selectedOrder === order) tr.classList.add('selected');
+
+            const statusCol = currentTab === 'pending'
+                ? `<span style="color: var(--primary); font-weight:700;">${order.itemList.length} Item(s) Pending</span>`
+                : `${getResultBadge(order.testResult)} <span style="font-size:12px; color:#64748b;">(${order.itemList.length} items)</span>`;
+
+            tr.innerHTML = `
+                <td><b style="color:var(--primary);">${order.orderId || "-"}</b></td>
+                <td><b>${order.poNumber}</b></td>
+                <td>${order.client}</td>
+                <td>${order.poDate}</td>
+                <td>${getTypeBadge(order.inspectionType)}</td>
+                <td>${statusCol}</td>
+            `;
+            tr.onclick = () => selectOrder(order, tr);
+            tbody.appendChild(tr);
+        });
+    }
+
+    function toggleAllCheckboxes(source) {
+        document.querySelectorAll('.item-checkbox').forEach(cb => { cb.checked = source.checked; });
+    }
+
+    function toggleChip(btn, label) {
+        btn.classList.toggle('active');
+        const input = document.getElementById('formTestType');
+        const parts = input.value.split(',').map(s => s.trim()).filter(Boolean);
+        const idx = parts.findIndex(p => p.toLowerCase() === label.toLowerCase());
+        if (idx === -1) {
+            parts.push(label);
+        } else {
+            parts.splice(idx, 1);
+        }
+        input.value = parts.join(', ');
+    }
+
+    function toggleUploadRequirement() {
+        const res = document.getElementById('formResult').value;
+        const label = document.getElementById('uploadLabel');
+        label.textContent = res === "PASS"
+            ? "Upload Lab Report (PDF / Image) *"
+            : "Upload Lab Report (Optional until PASS)";
+    }
+
+    function resetFormInputs() {
+        document.getElementById('formLabName').value = '';
+        document.getElementById('formTestType').value = '';
+        document.getElementById('formResult').value = 'PASS';
+        document.getElementById('formSentDate').value = '';
+        document.getElementById('formChallanUpload').value = '';
+        document.getElementById('formReportDate').value = new Date().toISOString().split('T')[0];
+        document.getElementById('formUpload').value = '';
+        document.getElementById('formSalesEmail').value = '';
+        document.getElementById('formLabEmail').value = '';
+        document.getElementById('formRemarks').value = '';
+        document.getElementById('chkSendEmail').checked = true;
+        document.getElementById('btnSave').textContent = "Save Testing Record & Send Email";
+        document.querySelectorAll('.test-chip').forEach(c => c.classList.remove('active'));
+        toggleUploadRequirement();
+        document.getElementById('statusMsg').style.display = 'none';
+    }
+
+    function selectOrder(order, rowEl) {
+        document.querySelectorAll('#ordersTableBody tr').forEach(r => r.classList.remove('selected'));
+        rowEl.classList.add('selected');
+        document.getElementById('processingForm').style.display = 'block';
+        selectedOrder = order;
+
+        document.getElementById('dispTypeBadge').innerHTML = getTypeBadge(order.inspectionType);
+
+        const docBox = document.getElementById('docLinksContainer');
+        docBox.innerHTML = '';
+        if (order.poDocLink && order.poDocLink.startsWith("http")) {
+            docBox.innerHTML += `<a href="${order.poDocLink}" target="_blank" class="link-btn">📄 Attached PO Document</a>`;
+        } else {
+            docBox.innerHTML = `<span class="no-doc">No PO document attached</span>`;
+        }
+
+        const container = document.getElementById('itemsContainer');
+
+        if (currentTab === 'pending') {
+            resetFormInputs();
+            document.getElementById('dispTitle').textContent = `Order: ${order.poNumber} - ${order.client} (${order.orderId || "-"})`;
+            document.getElementById('formSection').style.display = 'block';
+            document.getElementById('completedSummary').style.display = 'none';
+            document.getElementById('btnSave').style.display = 'block';
+            document.getElementById('btnWhatsApp').style.display = 'none';
+
+            let html = `
+                <div class="item-details-box">
+                    <div class="box-title">
+                        <span>SELECT ITEMS FOR LAB TESTING (${order.sourceStage || "Master"})</span>
+                        <span style="color: var(--primary);">${order.itemList.length} ITEM(S) PENDING</span>
+                    </div>
+                    <table class="items-table">
+                        <thead>
+                            <tr>
+                                <th style="width:40px;"><input type="checkbox" checked onchange="toggleAllCheckboxes(this)"></th>
+                                <th>Item ID</th>
+                                <th>Grade / Make</th>
+                                <th>Size</th>
+                                <th>Qty</th>
+                                <th>Heat No.</th>
+                                <th>Plate No.</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            order.itemList.forEach((it, idx) => {
+                let gm = it.grade || "-";
+                if (it.make && it.make !== "-") gm += ` (${it.make})`;
+                html += `
+                    <tr>
+                        <td><input type="checkbox" class="item-checkbox" value="${idx}" checked></td>
+                        <td><b>${it.itemId || "-"}</b></td>
+                        <td style="font-weight:600;">${gm}</td>
+                        <td>${it.size || "-"}</td>
+                        <td>${it.qty || "-"}</td>
+                        <td><span class="tag-heat">${it.heat || "-"}</span></td>
+                        <td><span class="tag-plate">${it.plate || "-"}</span></td>
+                        <td>${getResultBadge(it.lastStatus)}</td>
+                    </tr>
+                `;
+            });
+            html += `</tbody></table></div>`;
+            container.innerHTML = html;
+
+        } else {
+            document.getElementById('dispTitle').textContent = `Test Log: ${order.poNumber} - ${order.client}`;
+            document.getElementById('formSection').style.display = 'none';
+            document.getElementById('completedSummary').style.display = 'block';
+            document.getElementById('btnSave').style.display = 'none';
+            document.getElementById('btnWhatsApp').style.display = 'block';
+
+            let html = `
+                <div class="item-details-box">
+                    <div class="box-title">
+                        <span>TESTED ITEMS (THIS LOG)</span>
+                        <span style="color:#03543f;">${order.itemList.length} ITEM(S)</span>
+                    </div>
+                    <table class="items-table">
+                        <thead>
+                            <tr>
+                                <th style="width:40px;">#</th>
+                                <th>Item ID</th>
+                                <th>Grade / Make</th>
+                                <th>Size</th>
+                                <th>Qty</th>
+                                <th>Heat No.</th>
+                                <th>Plate No.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            order.itemList.forEach((it, idx) => {
+                let gm = it.grade || "-";
+                if (it.make && it.make !== "-") gm += ` (${it.make})`;
+                html += `
+                    <tr>
+                        <td>${idx + 1}</td>
+                        <td><b>${it.itemId || "-"}</b></td>
+                        <td style="font-weight:600;">${gm}</td>
+                        <td>${it.size || "-"}</td>
+                        <td>${it.qty || "-"}</td>
+                        <td><span class="tag-heat">${it.heat || "-"}</span></td>
+                        <td><span class="tag-plate">${it.plate || "-"}</span></td>
+                    </tr>
+                `;
+            });
+            html += `</tbody></table></div>`;
+            container.innerHTML = html;
+
+            let summaryHtml = `
+                <div style="background:#f8fafc; padding:16px; border-radius:8px; border:1px dashed #cbd5e0; font-size:13.5px; line-height:1.75;">
+                    <div style="font-weight:700; margin-bottom:6px; color:#2d3748;">Lab Test Summary ${getResultBadge(order.testResult)}</div>
+                    <div><b>Lab / Agency:</b> ${order.labName} &nbsp;&nbsp;|&nbsp;&nbsp; <b>Tests:</b> ${order.testType}</div>
+                    <div><b>Sample Sent:</b> ${order.sampleSentDate} &nbsp;&nbsp;|&nbsp;&nbsp; <b>Report Date:</b> ${order.reportDate} &nbsp;&nbsp;|&nbsp;&nbsp; <b>Logged By:</b> ${order.filledBy}</div>
+                    <div><b>Sender Email:</b> ${order.senderEmail || "-"} &nbsp;&nbsp;|&nbsp;&nbsp; <b>Sales Email:</b> ${order.salesEmail || "-"} &nbsp;&nbsp;|&nbsp;&nbsp; <b>Lab Email:</b> ${order.labEmail || "-"}</div>
+                    <div><b>Remarks:</b> ${order.remarks || "-"}</div>
+                </div>
+            `;
+
+            let linksRow = '';
+            if (order.challanFile && order.challanFile.startsWith("http")) {
+                linksRow += `<a href="${order.challanFile}" target="_blank" class="link-btn link-btn-challan">📑 View Challan</a>`;
+            }
+            if (order.reportFile && order.reportFile.startsWith("http")) {
+                linksRow += `<a href="${order.reportFile}" target="_blank" class="link-btn">🧪 View Lab Test Report</a>`;
+            }
+            if (linksRow) {
+                summaryHtml += `<div style="margin-top:12px;">${linksRow}</div>`;
+            }
+
+            document.getElementById('completedSummary').innerHTML = summaryHtml;
+        }
+    }
+
+    function readFileAsPayload(fileInput) {
+        return new Promise((resolve, reject) => {
+            if (!fileInput || fileInput.files.length === 0) return resolve(null);
+            const file = fileInput.files[0];
+            const reader = new FileReader();
+            reader.onload = () => {
+                resolve({
+                    name: file.name,
+                    type: file.type,
+                    base64: reader.result.split(',')[1]
+                });
+            };
+            reader.onerror = () => reject(new Error("Failed to read file: " + file.name));
+            reader.readAsDataURL(file);
+        });
+    }
+
+    async function saveTestingRecord() {
+        if (!selectedOrder) return;
+        const filledBy     = document.getElementById('formFilledBy').value.trim();
+        const labName      = document.getElementById('formLabName').value.trim();
+        const testType     = document.getElementById('formTestType').value.trim();
+        const testResult   = document.getElementById('formResult').value;
+        const sentDate     = document.getElementById('formSentDate').value;
+        const reportDate   = document.getElementById('formReportDate').value;
+        const senderEmail  = document.getElementById('formSenderEmail').value.trim();
+        const salesEmail   = document.getElementById('formSalesEmail').value.trim();
+        const labEmail     = document.getElementById('formLabEmail').value.trim();
+        const sendEmail    = document.getElementById('chkSendEmail').checked;
+        const remarks      = document.getElementById('formRemarks').value.trim();
+        const challanInput = document.getElementById('formChallanUpload');
+        const reportInput  = document.getElementById('formUpload');
+
+        const selectedIndices = Array.from(document.querySelectorAll('.item-checkbox:checked')).map(cb => parseInt(cb.value, 10));
+        if (selectedIndices.length === 0) return alert("Please select at least one item.");
+        if (!filledBy) return alert("Please enter your Name in the 'Logged By' box at the top.");
+        if (!labName) return alert("Please enter the Testing Lab / Agency Name.");
+        if (!testType) return alert("Please select or enter at least one Test Type.");
+        if (testResult === "PASS" && reportInput.files.length === 0) {
+            return alert("Please upload the Lab Test Report before marking PASS.");
+        }
+        if (sendEmail && !senderEmail && !salesEmail && !labEmail) {
+            return alert("Please enter at least one email address, or uncheck 'Send Email on Save'.");
+        }
+
+        const statusMsg = document.getElementById('statusMsg');
+        const btnSave = document.getElementById('btnSave');
+        statusMsg.style.display = "block";
+        statusMsg.style.color = "var(--primary)";
+        statusMsg.textContent = sendEmail
+            ? "Uploading Documents, Saving Record & Sending Email... Please wait."
+            : "Uploading Documents & Saving Record... Please wait.";
+        btnSave.disabled = true;
+
+        try {
+            const [challanFileData, reportFileData] = await Promise.all([
+                readFileAsPayload(challanInput),
+                readFileAsPayload(reportInput)
+            ]);
+
+            const itemsToSave = selectedIndices.map(i => selectedOrder.itemList[i]);
+
+            const res = await fetch(WEB_APP_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                    orderRecord: {
+                        orderId: selectedOrder.orderId,
+                        poNumber: selectedOrder.poNumber,
+                        client: selectedOrder.client,
+                        poDate: selectedOrder.poDate,
+                        salesPerson: selectedOrder.salesPerson,
+                        inspectionType: selectedOrder.inspectionType,
+                        sourceStage: selectedOrder.sourceStage,
+                        poDocLink: selectedOrder.poDocLink
+                    },
+                    testRecord: {
+                        labName: labName,
+                        testType: testType,
+                        sampleSentDate: sentDate,
+                        reportDate: reportDate,
+                        testResult: testResult,
+                        senderEmail: senderEmail,
+                        salesEmail: salesEmail,
+                        labEmail: labEmail,
+                        remarks: remarks
+                    },
+                    selectedItems: itemsToSave,
+                    challanFileData: challanFileData,
+                    fileData: reportFileData,
+                    sendEmail: sendEmail,
+                    filledBy: filledBy
+                })
+            });
+
+            const result = await res.json();
+            if (!result.success) throw new Error(result.error || "Save failed");
+
+            statusMsg.style.color = "#03543f";
+            statusMsg.textContent = result.emailSent
+                ? "Saved Successfully! " + (result.emailNote || "Email sent.")
+                : "Saved Successfully! (" + (result.emailNote || "Email not sent") + ")";
+            setTimeout(() => { location.reload(); }, 1800);
+
+        } catch (err) {
+            statusMsg.style.color = "#c53030";
+            statusMsg.textContent = "Error: " + err.message;
+            btnSave.disabled = false;
+        }
+    }
+
+    function shareWhatsApp() {
+        if (!selectedOrder) return;
+        let msg = `*🧪 Lab Testing Update (${selectedOrder.testResult})*\n_${selectedOrder.timestamp}_\n\n`;
+        msg += `*Client Name:* ${selectedOrder.client}\n`;
+        msg += `*PO Number:* ${selectedOrder.poNumber}\n`;
+        if (selectedOrder.orderId && selectedOrder.orderId !== "-") {
+            msg += `*Order ID:* ${selectedOrder.orderId}\n`;
+        }
+        msg += `*Lab / Agency:* ${selectedOrder.labName}\n`;
+        msg += `*Tests:* ${selectedOrder.testType}\n`;
+        msg += `*Sample Sent:* ${selectedOrder.sampleSentDate}\n`;
+        msg += `*Report Date:* ${selectedOrder.reportDate}\n`;
+        msg += `*Result:* ${selectedOrder.testResult}\n`;
+        if (selectedOrder.remarks && selectedOrder.remarks !== "-") {
+            msg += `*Remarks:* ${selectedOrder.remarks}\n`;
+        }
+
+        msg += `\n*📦 Items Tested (${selectedOrder.itemList.length}):*\n`;
+        selectedOrder.itemList.forEach(it => {
+            msg += `• ${it.grade || '-'} | ${it.size || '-'} | Heat: ${it.heat || '-'} | Plate: ${it.plate || '-'}\n`;
+        });
+
+        if (selectedOrder.challanFile && selectedOrder.challanFile.startsWith("http")) {
+            msg += `\n*📑 Challan Document:*\n${selectedOrder.challanFile}\n`;
+        }
+        if (selectedOrder.reportFile && selectedOrder.reportFile.startsWith("http")) {
+            msg += `\n*📄 Lab Test Report:*\n${selectedOrder.reportFile}\n`;
+        }
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+</script>
+</body>
+</html>
