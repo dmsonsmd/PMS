@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DM SONS METAL - PMS Performance Scorecard</title>
+    <style>
+        :root {
+            --bg: #f4f6f9;
+            --card: #ffffff;
+            --border: #e2e8f0;
+            --text: #0f172a;
+            --muted: #64748b;
+            --primary: #1e293b;
+            --accent: #2563eb;
+        }
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
+        body { margin: 0; padding: 24px; background: var(--bg); color: var(--text); }
+        .container { max-width: 1320px; margin: 0 auto; }
+
+        .top-bar {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 24px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        }
+        .title-block h1 { margin: 0; font-size: 21px; font-weight: 800; }
+        .title-block .sub { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+        .filter-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .filter-controls input[type="date"] {
+            padding: 7px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 13px;
+            background: #fff;
+        }
+        .chk-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f1f5f9;
+            padding: 7px 12px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+        }
+        .btn {
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.15s;
+        }
+        .btn:hover { opacity: 0.9; }
+        .btn-dark { background: #0f172a; color: #fff; }
+        .btn-outline { background: #fff; color: #334155; border: 1px solid #cbd5e1; }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+        .kpi-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 18px 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+        }
+        .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); letter-spacing: 0.5px; }
+        .kpi-val { font-size: 26px; font-weight: 800; margin: 6px 0 4px; color: var(--text); }
+        .kpi-sub { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+        .section-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+            overflow-x: auto;
+        }
+        .section-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .section-head h2 { margin: 0; font-size: 16px; font-weight: 800; }
+        .section-head span { font-size: 12.5px; color: var(--muted); }
+
+        table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+        th {
+            background: #f8fafc;
+            color: var(--muted);
+            padding: 11px 12px;
+            border-bottom: 2px solid var(--border);
+            font-size: 11.5px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        td { padding: 12px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+        tr.clickable:hover td { background: #f8fafc; cursor: pointer; }
+        tr.active-stage td { background: #eff6ff; }
+
+        .bar-wrap { width: 140px; height: 9px; background: #e2e8f0; border-radius: 99px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 8px; }
+        .bar-fill { height: 100%; border-radius: 99px; transition: width 0.4s ease; }
+
+        .grade-pill {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+        .num-completed { color: #15803d; font-weight: 800; }
+        .num-pending { color: #b91c1c; font-weight: 800; }
+
+        .drilldown-box {
+            display: none;
+            background: #ffffff;
+            border: 1px solid #bfdbfe;
+            border-radius: 12px;
+            padding: 20px 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 10px rgba(37,99,235,0.06);
+        }
+        .overdue-badge { background: #fee2e2; color: #b91c1c; padding: 2px 8px; border-radius: 10px; font-size: 11.5px; font-weight: 700; }
+        .ontrack-badge { background: #dcfce7; color: #15803d; padding: 2px 8px; border-radius: 10px; font-size: 11.5px; font-weight: 700; }
+        .empty-msg { text-align: center; color: var(--muted); padding: 24px; }
+
+        .back-link { text-decoration: none; color: var(--accent); font-weight: 700; font-size: 13px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="top-bar">
+        <div class="title-block">
+            <h1>🏆 DM SONS METAL — PMS Performance Scorecard</h1>
+            <div class="sub">Overall Pending vs. Completed Work across all PMS stages • <span id="lastUpdated">Loading...</span></div>
+        </div>
+        <div class="filter-controls">
+            <a href="index.html" class="back-link">← Pipeline Menu</a>
+            <input type="date" id="fromDate" title="From Date">
+            <input type="date" id="toDate" title="To Date">
+            <label class="chk-pill">
+                <input type="checkbox" id="chkExcludeTest" checked onchange="loadScorecard()">
+                Exclude Test Rows
+            </label>
+            <button class="btn btn-dark" onclick="loadScorecard()">Refresh</button>
+            <button class="btn btn-outline" onclick="exportCSV()">Export CSV</button>
+        </div>
+    </div>
+
+    <!-- Top 5 KPIs -->
+    <div class="kpi-grid">
+        <div class="kpi-card" id="cardOverallScore">
+            <div class="kpi-label">Overall PMS Score</div>
+            <div class="kpi-val" id="kpiScore">--%</div>
+            <div class="kpi-sub" id="kpiGrade">Calculating...</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Total Completed Work</div>
+            <div class="kpi-val num-completed" id="kpiCompleted">0</div>
+            <div class="kpi-sub" id="kpiRegistered">Across 0 registered POs</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Total Pending Work</div>
+            <div class="kpi-val num-pending" id="kpiPending">0</div>
+            <div class="kpi-sub">Open items across all PMS sheets</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Biggest Bottleneck</div>
+            <div class="kpi-val" id="kpiBottleneck" style="font-size:19px;">-</div>
+            <div class="kpi-sub" id="kpiBottleneckSub">-</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-label">Pending Orders Backlog</div>
+            <div class="kpi-val" id="kpiPendingOrders" style="font-size:22px; color:#b45309;">0 Orders</div>
+            <div class="kpi-sub" id="kpiPendingAmt">₹0 overall pending</div>
+        </div>
+    </div>
+
+    <!-- Stage-by-Stage Scorecard Table -->
+    <div class="section-card">
+        <div class="section-head">
+            <h2>📊 Sheet-by-Sheet Pending vs. Completed Scorecard</h2>
+            <span>Click any row to inspect the exact pending orders/plates in that sheet</span>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Stage</th>
+                    <th>PMS Sheet</th>
+                    <th>Unit</th>
+                    <th>Total Eligible</th>
+                    <th>Completed</th>
+                    <th>Pending</th>
+                    <th>Completion Score</th>
+                    <th>Grade</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody id="stageTableBody">
+                <tr><td colspan="9" class="empty-msg">Loading PMS Scorecard across all sheets...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Drill-down Pending Queue -->
+    <div class="drilldown-box" id="drilldownBox">
+        <div class="section-head">
+            <h2 id="drilldownTitle">Pending Work Details</h2>
+            <button class="btn btn-outline" onclick="closeDrilldown()">✕ Close</button>
+        </div>
+        <div style="max-height: 360px; overflow-y: auto;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Order ID</th>
+                        <th>PO Number</th>
+                        <th>Client Name</th>
+                        <th>Sales Person</th>
+                        <th>Delivery Date</th>
+                        <th>Urgency</th>
+                        <th>Pending Detail</th>
+                    </tr>
+                </thead>
+                <tbody id="drilldownBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Staff / Operator Performance Table -->
+    <div class="section-card">
+        <div class="section-head">
+            <h2>👤 Team / Operator Completed Work Log</h2>
+            <span>Aggregated from "Filled By" / "Logged By" across PMS sheets</span>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Staff Name</th>
+                    <th>PMS Stage</th>
+                    <th>Completed Entries</th>
+                    <th>Unique Orders Handled</th>
+                </tr>
+            </thead>
+            <tbody id="staffTableBody">
+                <tr><td colspan="5" class="empty-msg">Loading team output...</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    // ⚠️ PASTE YOUR DEPLOYED SCORECARD.GS WEB APP URL HERE
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz-JPSSlQXOYZ55SfXpYmQOG42L-3eGGCGD8ApFCc5v-hOF4T-FIm6yFiC-LjqiQ7n43Q/exec";
+
+    let latestData = null;
+    let activeStageId = null;
+
+    window.addEventListener('DOMContentLoaded', () => {
+        if (WEB_APP_URL === "PASTE_YOUR_SCORECARD_WEB_APP_URL_HERE") {
+            document.getElementById('stageTableBody').innerHTML =
+                `<tr><td colspan="9" class="empty-msg" style="color:#b91c1c;">Paste your deployed <b>Scorecard.gs</b> Web App URL into <code>WEB_APP_URL</code> inside SCORECARD.html.</td></tr>`;
+            return;
+        }
+        loadScorecard();
+    });
+
+    function formatINR(num) {
+        return "₹" + Math.round(num || 0).toLocaleString("en-IN");
+    }
+
+    function loadScorecard() {
+        const excludeTest = document.getElementById('chkExcludeTest').checked;
+        const from = document.getElementById('fromDate').value;
+        const to   = document.getElementById('toDate').value;
+
+        const params = new URLSearchParams({ excludeTest: excludeTest ? "true" : "false" });
+        if (from) params.append("from", from);
+        if (to) params.append("to", to);
+
+        document.getElementById('stageTableBody').innerHTML =
+            `<tr><td colspan="9" class="empty-msg">Calculating scores across all PMS sheets...</td></tr>`;
+        closeDrilldown();
+
+        fetch(`${WEB_APP_URL}?${params.toString()}`)
+            .then(r => r.json())
+            .then(data => {
+                if (!data.success) throw new Error(data.error || "Failed to load scorecard");
+                latestData = data;
+                renderDashboard(data);
+            })
+            .catch(err => {
+                document.getElementById('stageTableBody').innerHTML =
+                    `<tr><td colspan="9" class="empty-msg" style="color:#b91c1c;">Error: ${err.message}</td></tr>`;
+            });
+    }
+
+    function renderDashboard(data) {
+        const ov = data.overall;
+        document.getElementById('lastUpdated').textContent = "Updated: " + data.generatedAt;
+
+        document.getElementById('kpiScore').textContent = ov.overallScore + "%";
+        document.getElementById('kpiScore').style.color = ov.color;
+        document.getElementById('kpiGrade').innerHTML =
+            `<span class="grade-pill" style="background:${ov.bg}; color:${ov.color};">Grade ${ov.grade} • ${ov.statusLabel}</span>`;
+
+        document.getElementById('kpiCompleted').textContent = ov.totalCompletedWork.toLocaleString("en-IN");
+        document.getElementById('kpiRegistered').textContent = `Across ${ov.totalRegisteredOrders} registered POs (${ov.totalMasterItems} items)`;
+        document.getElementById('kpiPending').textContent = ov.totalPendingWork.toLocaleString("en-IN");
+
+        document.getElementById('kpiBottleneck').textContent = ov.bottleneckName;
+        document.getElementById('kpiBottleneckSub').textContent =
+            `${ov.bottleneckScore}% score • ${ov.bottleneckPending} pending`;
+
+        document.getElementById('kpiPendingOrders').textContent = `${ov.overallPendingOrders} Orders`;
+        document.getElementById('kpiPendingAmt').textContent = `${formatINR(ov.overallPendingAmount)} overall pending`;
+
+        // Render Stage Table
+        const tbody = document.getElementById('stageTableBody');
+        tbody.innerHTML = "";
+        data.stages.forEach(st => {
+            const tr = document.createElement('tr');
+            tr.className = "clickable";
+            tr.dataset.stageId = st.id;
+            tr.innerHTML = `
+                <td><b>${st.stepNo}. ${st.name}</b></td>
+                <td><code style="background:#f1f5f9; padding:2px 6px; border-radius:4px; font-size:12px;">${st.sheetName}</code></td>
+                <td>${st.unit}</td>
+                <td><b>${st.total}</b></td>
+                <td class="num-completed">${st.completed}</td>
+                <td class="num-pending">${st.pending}</td>
+                <td>
+                    <div class="bar-wrap"><div class="bar-fill" style="width:${st.score}%; background:${st.color};"></div></div>
+                    <b>${st.score}%</b>
+                </td>
+                <td><span class="grade-pill" style="background:${st.bg}; color:${st.color};">${st.grade} (${st.statusLabel})</span></td>
+                <td style="font-size:12px; color:#64748b;">${st.extraInfo}</td>
+            `;
+            tr.onclick = () => showDrilldown(st, tr);
+            tbody.appendChild(tr);
+        });
+
+        // Render Staff Table
+        const staffBody = document.getElementById('staffTableBody');
+        const staff = data.staffScores || [];
+        if (staff.length === 0) {
+            staffBody.innerHTML = `<tr><td colspan="5" class="empty-msg">No staff activity recorded yet.</td></tr>`;
+        } else {
+            staffBody.innerHTML = "";
+            staff.forEach((s, idx) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${idx + 1}</td>
+                    <td><b>${s.person}</b></td>
+                    <td>${s.stage}</td>
+                    <td class="num-completed">${s.completedEntries}</td>
+                    <td>${s.uniqueOrders}</td>
+                `;
+                staffBody.appendChild(tr);
+            });
+        }
+    }
+
+    function showDrilldown(stage, rowEl) {
+        document.querySelectorAll('#stageTableBody tr').forEach(r => r.classList.remove('active-stage'));
+        rowEl.classList.add('active-stage');
+        activeStageId = stage.id;
+
+        const box = document.getElementById('drilldownBox');
+        const body = document.getElementById('drilldownBody');
+        document.getElementById('drilldownTitle').textContent =
+            `⏳ Pending in ${stage.name} (${stage.pending} ${stage.unit} Pending — Score: ${stage.score}%)`;
+
+        const items = stage.pendingItems || [];
+        if (items.length === 0) {
+            body.innerHTML = `<tr><td colspan="8" class="empty-msg" style="color:#15803d;">🎉 Zero pending work in ${stage.name}!</td></tr>`;
+        } else {
+            body.innerHTML = "";
+            items.forEach((it, i) => {
+                const urg = it.overdueDays > 0
+                    ? `<span class="overdue-badge">${it.overdueDays}d overdue</span>`
+                    : `<span class="ontrack-badge">On Track</span>`;
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${i + 1}</td>
+                    <td><b>${it.orderId || "-"}</b></td>
+                    <td><b>${it.poNumber || "-"}</b></td>
+                    <td>${it.client || "-"}</td>
+                    <td>${it.salesPerson || "-"}</td>
+                    <td>${it.deliveryDate || "-"}</td>
+                    <td>${urg}</td>
+                    <td style="font-size:12px; color:#475569;">${it.note || "-"}</td>
+                `;
+                body.appendChild(tr);
+            });
+        }
+        box.style.display = "block";
+        box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    function closeDrilldown() {
+        document.getElementById('drilldownBox').style.display = "none";
+        document.querySelectorAll('#stageTableBody tr').forEach(r => r.classList.remove('active-stage'));
+        activeStageId = null;
+    }
+
+    function exportCSV() {
+        if (!latestData) return alert("Load the scorecard first.");
+        const rows = [
+            ["Stage", "Sheet", "Unit", "Total Eligible", "Completed", "Pending", "Score (%)", "Grade", "Notes"]
+        ];
+        latestData.stages.forEach(s => {
+            rows.push([s.name, s.sheetName, s.unit, s.total, s.completed, s.pending, s.score, s.grade, s.extraInfo]);
+        });
+        rows.push([]);
+        rows.push(["OVERALL PMS SCORE", "", "", "", latestData.overall.totalCompletedWork, latestData.overall.totalPendingWork, latestData.overall.overallScore, latestData.overall.grade, "Bottleneck: " + latestData.overall.bottleneckName]);
+
+        const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `PMS_Scorecard_${new Date().toISOString().split('T')[0]}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+</script>
+</body>
+</html>
