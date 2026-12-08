@@ -11,12 +11,11 @@
             --border: #e2e8f0;
             --text: #0f172a;
             --muted: #64748b;
-            --primary: #1e293b;
             --accent: #2563eb;
         }
         * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
         body { margin: 0; padding: 24px; background: var(--bg); color: var(--text); }
-        .container { max-width: 1320px; margin: 0 auto; }
+        .container { max-width: 1360px; margin: 0 auto; }
 
         .top-bar {
             background: var(--card);
@@ -56,7 +55,7 @@
         }
         .btn {
             border: none;
-            padding: 8px 15px;
+            padding: 8px 14px;
             border-radius: 8px;
             font-size: 13px;
             font-weight: 700;
@@ -66,23 +65,77 @@
         .btn:hover { opacity: 0.9; }
         .btn-dark { background: #0f172a; color: #fff; }
         .btn-outline { background: #fff; color: #334155; border: 1px solid #cbd5e1; }
+        .btn-wa { background: #25D366; color: #fff; }
+        .back-link { text-decoration: none; color: var(--accent); font-weight: 700; font-size: 13px; }
 
         .kpi-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 16px;
-            margin-bottom: 22px;
+            gap: 14px;
+            margin-bottom: 18px;
         }
         .kpi-card {
             background: var(--card);
             border: 1px solid var(--border);
             border-radius: 12px;
-            padding: 18px 20px;
+            padding: 16px 18px;
             box-shadow: 0 2px 5px rgba(0,0,0,0.03);
         }
         .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); letter-spacing: 0.5px; }
-        .kpi-val { font-size: 26px; font-weight: 800; margin: 6px 0 4px; color: var(--text); }
+        .kpi-val { font-size: 25px; font-weight: 800; margin: 6px 0 4px; color: var(--text); }
         .kpi-sub { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+        /* Aging Strip */
+        .aging-strip {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 20px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .aging-title { font-size: 12.5px; font-weight: 800; text-transform: uppercase; color: var(--muted); }
+        .aging-pills { display: flex; gap: 10px; flex-wrap: wrap; }
+        .age-pill {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .age-ok { background: #dcfce7; color: #15803d; }
+        .age-1 { background: #fef9c3; color: #854d0e; }
+        .age-2 { background: #ffedd5; color: #c2410c; }
+        .age-3 { background: #fee2e2; color: #b91c1c; }
+        .age-4 { background: #7f1d1d; color: #ffffff; }
+
+        /* View Tabs */
+        .view-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+        .view-tab {
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--muted);
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .view-tab.active {
+            background: #0f172a;
+            color: #ffffff;
+            border-color: #0f172a;
+        }
 
         .section-card {
             background: var(--card);
@@ -106,31 +159,33 @@
         .section-head h2 { margin: 0; font-size: 16px; font-weight: 800; }
         .section-head span { font-size: 12.5px; color: var(--muted); }
 
-        table { width: 100%; border-collapse: collapse; font-size: 13.5px; text-align: left; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
         th {
             background: #f8fafc;
             color: var(--muted);
-            padding: 11px 12px;
+            padding: 10px 11px;
             border-bottom: 2px solid var(--border);
-            font-size: 11.5px;
+            font-size: 11px;
             text-transform: uppercase;
             white-space: nowrap;
         }
-        td { padding: 12px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+        td { padding: 11px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
         tr.clickable:hover td { background: #f8fafc; cursor: pointer; }
         tr.active-stage td { background: #eff6ff; }
 
-        .bar-wrap { width: 140px; height: 9px; background: #e2e8f0; border-radius: 99px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 8px; }
+        .bar-wrap { width: 105px; height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 6px; }
         .bar-fill { height: 100%; border-radius: 99px; transition: width 0.4s ease; }
 
         .grade-pill {
             display: inline-block;
             padding: 4px 10px;
             border-radius: 20px;
-            font-size: 12px;
+            font-size: 11.5px;
             font-weight: 800;
             white-space: nowrap;
         }
+        .weight-tag { background: #f1f5f9; color: #475569; padding: 2px 7px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+        .penalty-tag { color: #b91c1c; font-weight: 700; font-size: 12px; }
         .num-completed { color: #15803d; font-weight: 800; }
         .num-pending { color: #b91c1c; font-weight: 800; }
 
@@ -143,11 +198,11 @@
             margin-bottom: 22px;
             box-shadow: 0 4px 10px rgba(37,99,235,0.06);
         }
-        .overdue-badge { background: #fee2e2; color: #b91c1c; padding: 2px 8px; border-radius: 10px; font-size: 11.5px; font-weight: 700; }
-        .ontrack-badge { background: #dcfce7; color: #15803d; padding: 2px 8px; border-radius: 10px; font-size: 11.5px; font-weight: 700; }
+        .overdue-badge { background: #fee2e2; color: #b91c1c; padding: 2px 8px; border-radius: 10px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+        .ontrack-badge { background: #dcfce7; color: #15803d; padding: 2px 8px; border-radius: 10px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
         .empty-msg { text-align: center; color: var(--muted); padding: 24px; }
-
-        .back-link { text-decoration: none; color: var(--accent); font-weight: 700; font-size: 13px; }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
     </style>
 </head>
 <body>
@@ -155,7 +210,7 @@
     <div class="top-bar">
         <div class="title-block">
             <h1>🏆 DM SONS METAL — PMS Performance Scorecard</h1>
-            <div class="sub">Overall Pending vs. Completed Work across all PMS stages • <span id="lastUpdated">Loading...</span></div>
+            <div class="sub">Weighted Scores, Overdue Penalties, TAT, Sales &amp; Team Output • <span id="lastUpdated">Loading...</span></div>
         </div>
         <div class="filter-controls">
             <a href="index.html" class="back-link">← Pipeline Menu</a>
@@ -172,8 +227,8 @@
 
     <!-- Top 5 KPIs -->
     <div class="kpi-grid">
-        <div class="kpi-card" id="cardOverallScore">
-            <div class="kpi-label">Overall PMS Score</div>
+        <div class="kpi-card">
+            <div class="kpi-label">Weighted PMS Score</div>
             <div class="kpi-val" id="kpiScore">--%</div>
             <div class="kpi-sub" id="kpiGrade">Calculating...</div>
         </div>
@@ -185,7 +240,7 @@
         <div class="kpi-card">
             <div class="kpi-label">Total Pending Work</div>
             <div class="kpi-val num-pending" id="kpiPending">0</div>
-            <div class="kpi-sub">Open items across all PMS sheets</div>
+            <div class="kpi-sub" id="kpiOverdueSummary">0 overdue across stages</div>
         </div>
         <div class="kpi-card">
             <div class="kpi-label">Biggest Bottleneck</div>
@@ -199,91 +254,149 @@
         </div>
     </div>
 
-    <!-- Stage-by-Stage Scorecard Table -->
-    <div class="section-card">
-        <div class="section-head">
-            <h2>📊 Sheet-by-Sheet Pending vs. Completed Scorecard</h2>
-            <span>Click any row to inspect the exact pending orders/plates in that sheet</span>
+    <!-- Global Overdue Aging Strip -->
+    <div class="aging-strip">
+        <span class="aging-title">⏳ Pending Work Aging Breakdown</span>
+        <div class="aging-pills">
+            <span class="age-pill age-ok">On Track: <b id="ageOnTrack">0</b></span>
+            <span class="age-pill age-1">1–3d Overdue: <b id="age1_3">0</b></span>
+            <span class="age-pill age-2">4–7d Overdue: <b id="age4_7">0</b></span>
+            <span class="age-pill age-3">8–15d Overdue: <b id="age8_15">0</b></span>
+            <span class="age-pill age-4">15+d Critical: <b id="age15Plus">0</b></span>
         </div>
-        <table>
-            <thead>
-                <tr>
-                    <th>Stage</th>
-                    <th>PMS Sheet</th>
-                    <th>Unit</th>
-                    <th>Total Eligible</th>
-                    <th>Completed</th>
-                    <th>Pending</th>
-                    <th>Completion Score</th>
-                    <th>Grade</th>
-                    <th>Notes</th>
-                </tr>
-            </thead>
-            <tbody id="stageTableBody">
-                <tr><td colspan="9" class="empty-msg">Loading PMS Scorecard across all sheets...</td></tr>
-            </tbody>
-        </table>
     </div>
 
-    <!-- Drill-down Pending Queue -->
-    <div class="drilldown-box" id="drilldownBox">
-        <div class="section-head">
-            <h2 id="drilldownTitle">Pending Work Details</h2>
-            <button class="btn btn-outline" onclick="closeDrilldown()">✕ Close</button>
+    <!-- Section Switcher Tabs -->
+    <div class="view-tabs">
+        <button class="view-tab active" id="btnTabDept" onclick="switchView('dept')">📊 Department Scorecard</button>
+        <button class="view-tab" id="btnTabSales" onclick="switchView('sales')">💼 Sales Person Scorecard (<span id="salesCount">0</span>)</button>
+        <button class="view-tab" id="btnTabTeam" onclick="switchView('team')">👤 Team / Operator Output (<span id="staffCount">0</span>)</button>
+    </div>
+
+    <!-- TAB 1: DEPARTMENT SCORECARD -->
+    <div class="tab-panel active" id="panelDept">
+        <div class="section-card">
+            <div class="section-head">
+                <h2>📊 Sheet-by-Sheet Weighted Scorecard</h2>
+                <span>Click any stage row to inspect pending orders &amp; send a WhatsApp escalation</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Stage</th>
+                        <th>Weight</th>
+                        <th>Eligible</th>
+                        <th>Completed</th>
+                        <th>Pending</th>
+                        <th>Aging (1–3 / 4–7 / 8–15 / 15+d)</th>
+                        <th>Avg TAT</th>
+                        <th>Raw %</th>
+                        <th>Penalty</th>
+                        <th>Final Score</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody id="stageTableBody">
+                    <tr><td colspan="11" class="empty-msg">Loading PMS Scorecard across all sheets...</td></tr>
+                </tbody>
+            </table>
         </div>
-        <div style="max-height: 360px; overflow-y: auto;">
+
+        <!-- Drill-down Pending Queue -->
+        <div class="drilldown-box" id="drilldownBox">
+            <div class="section-head">
+                <h2 id="drilldownTitle">Pending Work Details</h2>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button class="btn btn-wa" id="btnEscalateWA" onclick="escalateStageWhatsApp()">📲 WhatsApp Escalate Pending</button>
+                    <button class="btn btn-outline" onclick="closeDrilldown()">✕ Close</button>
+                </div>
+            </div>
+            <div style="max-height: 360px; overflow-y: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Order ID</th>
+                            <th>PO Number</th>
+                            <th>Client Name</th>
+                            <th>Sales Person</th>
+                            <th>Delivery Date</th>
+                            <th>Urgency</th>
+                            <th>Pending Detail</th>
+                        </tr>
+                    </thead>
+                    <tbody id="drilldownBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB 2: SALES PERSON SCORECARD -->
+    <div class="tab-panel" id="panelSales">
+        <div class="section-card">
+            <div class="section-head">
+                <h2>💼 Sales Person Order &amp; Pending Scorecard</h2>
+                <span>Order value, pending backlog, overdue orders, and clearance rate per Sales Person</span>
+            </div>
             <table>
                 <thead>
                     <tr>
                         <th>#</th>
-                        <th>Order ID</th>
-                        <th>PO Number</th>
-                        <th>Client Name</th>
                         <th>Sales Person</th>
-                        <th>Delivery Date</th>
-                        <th>Urgency</th>
-                        <th>Pending Detail</th>
+                        <th>Total Orders</th>
+                        <th>Total Order Value</th>
+                        <th>Pending Orders</th>
+                        <th>Pending Amount</th>
+                        <th>Overdue Orders</th>
+                        <th>Dispatched Orders</th>
+                        <th>Clearance %</th>
+                        <th>Grade</th>
                     </tr>
                 </thead>
-                <tbody id="drilldownBody"></tbody>
+                <tbody id="salesTableBody">
+                    <tr><td colspan="10" class="empty-msg">Loading sales person scorecard...</td></tr>
+                </tbody>
             </table>
         </div>
     </div>
 
-    <!-- Staff / Operator Performance Table -->
-    <div class="section-card">
-        <div class="section-head">
-            <h2>👤 Team / Operator Completed Work Log</h2>
-            <span>Aggregated from "Filled By" / "Logged By" across PMS sheets</span>
+    <!-- TAB 3: TEAM / OPERATOR OUTPUT -->
+    <div class="tab-panel" id="panelTeam">
+        <div class="section-card">
+            <div class="section-head">
+                <h2>👤 Team / Operator Completed Work Leaderboard</h2>
+                <span>Stage Share % compares each person fairly against total entries logged in their own department</span>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Staff Name</th>
+                        <th>PMS Stage</th>
+                        <th>Completed Entries</th>
+                        <th>Unique Orders Handled</th>
+                        <th>Stage Share %</th>
+                    </tr>
+                </thead>
+                <tbody id="staffTableBody">
+                    <tr><td colspan="6" class="empty-msg">Loading team output...</td></tr>
+                </tbody>
+            </table>
         </div>
-        <table>
-            <thead>
-                <tr>
-                    <th>#</th>
-                    <th>Staff Name</th>
-                    <th>PMS Stage</th>
-                    <th>Completed Entries</th>
-                    <th>Unique Orders Handled</th>
-                </tr>
-            </thead>
-            <tbody id="staffTableBody">
-                <tr><td colspan="5" class="empty-msg">Loading team output...</td></tr>
-            </tbody>
-        </table>
     </div>
 </div>
 
 <script>
-    // ⚠️ PASTE YOUR DEPLOYED SCORECARD.GS WEB APP URL HERE
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz-JPSSlQXOYZ55SfXpYmQOG42L-3eGGCGD8ApFCc5v-hOF4T-FIm6yFiC-LjqiQ7n43Q/exec";
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbw3mgwFTME12IIihb5WIjq512iPFaeY_iaYoJYA6nj6wpQOVkmkqEjWo02eXFYVXyi_Rw/exec";
 
     let latestData = null;
-    let activeStageId = null;
+    let activeStage = null;
+    let activeView = "dept";
 
     window.addEventListener('DOMContentLoaded', () => {
         if (WEB_APP_URL === "PASTE_YOUR_SCORECARD_WEB_APP_URL_HERE") {
             document.getElementById('stageTableBody').innerHTML =
-                `<tr><td colspan="9" class="empty-msg" style="color:#b91c1c;">Paste your deployed <b>Scorecard.gs</b> Web App URL into <code>WEB_APP_URL</code> inside SCORECARD.html.</td></tr>`;
+                `<tr><td colspan="11" class="empty-msg" style="color:#b91c1c;">Paste your deployed <b>Scorecard.gs</b> Web App URL into <code>WEB_APP_URL</code> inside SCORECARD.html.</td></tr>`;
             return;
         }
         loadScorecard();
@@ -291,6 +404,17 @@
 
     function formatINR(num) {
         return "₹" + Math.round(num || 0).toLocaleString("en-IN");
+    }
+
+    function switchView(view) {
+        activeView = view;
+        document.getElementById('btnTabDept').classList.toggle('active', view === 'dept');
+        document.getElementById('btnTabSales').classList.toggle('active', view === 'sales');
+        document.getElementById('btnTabTeam').classList.toggle('active', view === 'team');
+
+        document.getElementById('panelDept').classList.toggle('active', view === 'dept');
+        document.getElementById('panelSales').classList.toggle('active', view === 'sales');
+        document.getElementById('panelTeam').classList.toggle('active', view === 'team');
     }
 
     function loadScorecard() {
@@ -303,7 +427,7 @@
         if (to) params.append("to", to);
 
         document.getElementById('stageTableBody').innerHTML =
-            `<tr><td colspan="9" class="empty-msg">Calculating scores across all PMS sheets...</td></tr>`;
+            `<tr><td colspan="11" class="empty-msg">Calculating weighted scores, aging &amp; TAT across all PMS sheets...</td></tr>`;
         closeDrilldown();
 
         fetch(`${WEB_APP_URL}?${params.toString()}`)
@@ -315,7 +439,7 @@
             })
             .catch(err => {
                 document.getElementById('stageTableBody').innerHTML =
-                    `<tr><td colspan="9" class="empty-msg" style="color:#b91c1c;">Error: ${err.message}</td></tr>`;
+                    `<tr><td colspan="11" class="empty-msg" style="color:#b91c1c;">Error: ${err.message}</td></tr>`;
             });
     }
 
@@ -326,49 +450,96 @@
         document.getElementById('kpiScore').textContent = ov.overallScore + "%";
         document.getElementById('kpiScore').style.color = ov.color;
         document.getElementById('kpiGrade').innerHTML =
-            `<span class="grade-pill" style="background:${ov.bg}; color:${ov.color};">Grade ${ov.grade} • ${ov.statusLabel}</span>`;
+            `<span class="grade-pill" style="background:${ov.bg}; color:${ov.color};">Grade ${ov.grade} • ${ov.statusLabel}</span> ` +
+            `<span style="font-size:11.5px; color:#64748b;">(Raw ${ov.rawScore}% | -${ov.overduePenalty} pen)</span>`;
 
         document.getElementById('kpiCompleted').textContent = ov.totalCompletedWork.toLocaleString("en-IN");
         document.getElementById('kpiRegistered').textContent = `Across ${ov.totalRegisteredOrders} registered POs (${ov.totalMasterItems} items)`;
         document.getElementById('kpiPending').textContent = ov.totalPendingWork.toLocaleString("en-IN");
+        document.getElementById('kpiOverdueSummary').textContent = `${ov.aging.totalOverdue} overdue across all stages`;
 
         document.getElementById('kpiBottleneck').textContent = ov.bottleneckName;
         document.getElementById('kpiBottleneckSub').textContent =
-            `${ov.bottleneckScore}% score • ${ov.bottleneckPending} pending`;
+            `${ov.bottleneckScore}% score • ${ov.bottleneckPending} pending (${ov.bottleneckOverdue} overdue)`;
 
         document.getElementById('kpiPendingOrders').textContent = `${ov.overallPendingOrders} Orders`;
         document.getElementById('kpiPendingAmt').textContent = `${formatINR(ov.overallPendingAmount)} overall pending`;
 
-        // Render Stage Table
+        // Aging Strip
+        document.getElementById('ageOnTrack').textContent = ov.aging.onTrack;
+        document.getElementById('age1_3').textContent     = ov.aging.d1_3;
+        document.getElementById('age4_7').textContent     = ov.aging.d4_7;
+        document.getElementById('age8_15').textContent    = ov.aging.d8_15;
+        document.getElementById('age15Plus').textContent  = ov.aging.d15Plus;
+
+        // 1. Render Department Table
         const tbody = document.getElementById('stageTableBody');
         tbody.innerHTML = "";
         data.stages.forEach(st => {
             const tr = document.createElement('tr');
             tr.className = "clickable";
-            tr.dataset.stageId = st.id;
+            const agingTxt = `<span style="color:#854d0e;">${st.aging.d1_3}</span> / ` +
+                             `<span style="color:#c2410c;">${st.aging.d4_7}</span> / ` +
+                             `<span style="color:#b91c1c;">${st.aging.d8_15}</span> / ` +
+                             `<b style="color:#7f1d1d;">${st.aging.d15Plus}</b>`;
+            const tatTxt = st.avgTatDays !== null ? `<b>${st.avgTatDays}d</b>` : `<span style="color:#94a3b8;">-</span>`;
+            const penTxt = st.penalty > 0 ? `<span class="penalty-tag">-${st.penalty}</span>` : `<span style="color:#15803d;">0</span>`;
+
             tr.innerHTML = `
-                <td><b>${st.stepNo}. ${st.name}</b></td>
-                <td><code style="background:#f1f5f9; padding:2px 6px; border-radius:4px; font-size:12px;">${st.sheetName}</code></td>
-                <td>${st.unit}</td>
+                <td>
+                    <b>${st.stepNo}. ${st.name}</b><br>
+                    <span style="font-size:11px; color:#64748b;">${st.sheetName} (${st.unit}) • ${st.extraInfo}</span>
+                </td>
+                <td><span class="weight-tag">${st.weight}%</span></td>
                 <td><b>${st.total}</b></td>
                 <td class="num-completed">${st.completed}</td>
                 <td class="num-pending">${st.pending}</td>
-                <td>
+                <td style="white-space:nowrap; font-size:12px;">${agingTxt}</td>
+                <td>${tatTxt}</td>
+                <td>${st.rawScore}%</td>
+                <td>${penTxt}</td>
+                <td style="white-space:nowrap;">
                     <div class="bar-wrap"><div class="bar-fill" style="width:${st.score}%; background:${st.color};"></div></div>
                     <b>${st.score}%</b>
                 </td>
-                <td><span class="grade-pill" style="background:${st.bg}; color:${st.color};">${st.grade} (${st.statusLabel})</span></td>
-                <td style="font-size:12px; color:#64748b;">${st.extraInfo}</td>
+                <td><span class="grade-pill" style="background:${st.bg}; color:${st.color};">${st.grade}</span></td>
             `;
             tr.onclick = () => showDrilldown(st, tr);
             tbody.appendChild(tr);
         });
 
-        // Render Staff Table
-        const staffBody = document.getElementById('staffTableBody');
+        // 2. Render Sales Person Table
+        const sales = data.salesScores || [];
+        document.getElementById('salesCount').textContent = sales.length;
+        const salesBody = document.getElementById('salesTableBody');
+        if (sales.length === 0) {
+            salesBody.innerHTML = `<tr><td colspan="10" class="empty-msg">No sales records found.</td></tr>`;
+        } else {
+            salesBody.innerHTML = "";
+            sales.forEach((s, idx) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${idx + 1}</td>
+                    <td><b>${s.salesPerson}</b></td>
+                    <td><b>${s.totalOrders}</b></td>
+                    <td><b>${formatINR(s.totalValue)}</b></td>
+                    <td class="num-pending">${s.pendingOrders}</td>
+                    <td style="color:#b45309; font-weight:700;">${formatINR(s.pendingAmount)}</td>
+                    <td>${s.overdueOrders > 0 ? `<span class="overdue-badge">${s.overdueOrders} overdue</span>` : `<span class="ontrack-badge">0</span>`}</td>
+                    <td class="num-completed">${s.dispatchedOrders}</td>
+                    <td><b>${s.clearancePct}%</b></td>
+                    <td><span class="grade-pill" style="background:${s.bg}; color:${s.color};">${s.grade}</span></td>
+                `;
+                salesBody.appendChild(tr);
+            });
+        }
+
+        // 3. Render Staff Output Table
         const staff = data.staffScores || [];
+        document.getElementById('staffCount').textContent = staff.length;
+        const staffBody = document.getElementById('staffTableBody');
         if (staff.length === 0) {
-            staffBody.innerHTML = `<tr><td colspan="5" class="empty-msg">No staff activity recorded yet.</td></tr>`;
+            staffBody.innerHTML = `<tr><td colspan="6" class="empty-msg">No staff activity recorded yet.</td></tr>`;
         } else {
             staffBody.innerHTML = "";
             staff.forEach((s, idx) => {
@@ -379,6 +550,10 @@
                     <td>${s.stage}</td>
                     <td class="num-completed">${s.completedEntries}</td>
                     <td>${s.uniqueOrders}</td>
+                    <td>
+                        <div class="bar-wrap"><div class="bar-fill" style="width:${s.stageSharePct}%; background:#2563eb;"></div></div>
+                        <b>${s.stageSharePct}%</b>
+                    </td>
                 `;
                 staffBody.appendChild(tr);
             });
@@ -388,12 +563,13 @@
     function showDrilldown(stage, rowEl) {
         document.querySelectorAll('#stageTableBody tr').forEach(r => r.classList.remove('active-stage'));
         rowEl.classList.add('active-stage');
-        activeStageId = stage.id;
+        activeStage = stage;
 
         const box = document.getElementById('drilldownBox');
         const body = document.getElementById('drilldownBody');
         document.getElementById('drilldownTitle').textContent =
-            `⏳ Pending in ${stage.name} (${stage.pending} ${stage.unit} Pending — Score: ${stage.score}%)`;
+            `⏳ Pending in ${stage.name} (${stage.pending} ${stage.unit} Pending • ${stage.overdueCount} Overdue • Score: ${stage.score}%)`;
+        document.getElementById('btnEscalateWA').style.display = stage.pendingItems.length > 0 ? 'inline-block' : 'none';
 
         const items = stage.pendingItems || [];
         if (items.length === 0) {
@@ -425,28 +601,105 @@
     function closeDrilldown() {
         document.getElementById('drilldownBox').style.display = "none";
         document.querySelectorAll('#stageTableBody tr').forEach(r => r.classList.remove('active-stage'));
-        activeStageId = null;
+        activeStage = null;
+    }
+
+    function escalateStageWhatsApp() {
+        if (!activeStage || !activeStage.pendingItems || activeStage.pendingItems.length === 0) return;
+
+        let msg = `*🚨 PMS Pending Follow-Up — ${activeStage.name}*\n`;
+        msg += `_Score: ${activeStage.score}% (Grade ${activeStage.grade}) | Pending: ${activeStage.pending} ${activeStage.unit} | Overdue: ${activeStage.overdueCount}_\n\n`;
+
+        const topItems = activeStage.pendingItems.slice(0, 15);
+        topItems.forEach((it, idx) => {
+            const urgTxt = it.overdueDays > 0 ? `⚠️ ${it.overdueDays}d OVERDUE` : `On Track`;
+            msg += `${idx + 1}. *${it.orderId || "-"}* | PO: ${it.poNumber} | ${it.client}\n`;
+            msg += `   Deliv: ${it.deliveryDate} (${urgTxt}) • ${it.note}\n`;
+        });
+
+        if (activeStage.pendingItems.length > 15) {
+            msg += `\n_+ ${activeStage.pendingItems.length - 15} more pending items on the Scorecard._`;
+        }
+
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
     function exportCSV() {
-        if (!latestData) return alert("Load the scorecard first.");
-        const rows = [
-            ["Stage", "Sheet", "Unit", "Total Eligible", "Completed", "Pending", "Score (%)", "Grade", "Notes"]
-        ];
-        latestData.stages.forEach(s => {
-            rows.push([s.name, s.sheetName, s.unit, s.total, s.completed, s.pending, s.score, s.grade, s.extraInfo]);
-        });
-        rows.push([]);
-        rows.push(["OVERALL PMS SCORE", "", "", "", latestData.overall.totalCompletedWork, latestData.overall.totalPendingWork, latestData.overall.overallScore, latestData.overall.grade, "Bottleneck: " + latestData.overall.bottleneckName]);
+        try {
+            if (!latestData) return alert("Please wait for the scorecard to finish loading first.");
 
-        const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
-        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = `PMS_Scorecard_${new Date().toISOString().split('T')[0]}.csv`;
-        a.click();
-        URL.revokeObjectURL(url);
+            let rows = [];
+            let filenamePrefix = "PMS_Scorecard";
+
+            if (activeView === "sales") {
+                filenamePrefix = "PMS_Sales_Scorecard";
+                rows.push(["Sales Person", "Total Orders", "Total Value", "Pending Orders", "Pending Amount", "Overdue Orders", "Dispatched Orders", "Clearance %", "Grade"]);
+                (latestData.salesScores || []).forEach(s => {
+                    rows.push([
+                        s.salesPerson, s.totalOrders, s.totalValue, s.pendingOrders,
+                        s.pendingAmount, s.overdueOrders, s.dispatchedOrders, s.clearancePct, s.grade
+                    ]);
+                });
+            } else if (activeView === "team") {
+                filenamePrefix = "PMS_Team_Output";
+                rows.push(["Staff Name", "PMS Stage", "Completed Entries", "Unique Orders", "Stage Share %"]);
+                (latestData.staffScores || []).forEach(s => {
+                    rows.push([s.person, s.stage, s.completedEntries, s.uniqueOrders, s.stageSharePct ?? "-"]);
+                });
+            } else {
+                const ov = latestData.overall || {};
+                const aging = ov.aging || {};
+                rows.push(["Stage", "Sheet", "Weight %", "Unit", "Eligible", "Completed", "Pending", "Overdue", "Avg TAT (Days)", "Raw %", "Penalty", "Final Score %", "Grade"]);
+                (latestData.stages || []).forEach(s => {
+                    rows.push([
+                        s.name, s.sheetName, s.weight ?? "-", s.unit, s.total, s.completed, s.pending,
+                        s.overdueCount ?? 0, s.avgTatDays != null ? s.avgTatDays : "-",
+                        s.rawScore ?? s.score, s.penalty ?? 0, s.score, s.grade
+                    ]);
+                });
+                rows.push([]);
+                rows.push([
+                    "OVERALL WEIGHTED SCORE", "", "100", "", "",
+                    ov.totalCompletedWork ?? 0, ov.totalPendingWork ?? 0, aging.totalOverdue ?? 0, "",
+                    ov.rawScore ?? ov.overallScore ?? "", ov.overduePenalty ?? 0, ov.overallScore ?? "", ov.grade ?? ""
+                ]);
+            }
+
+            const escapeCell = (v) => {
+                const str = (v === null || v === undefined) ? "" : String(v);
+                return `"${str.replace(/"/g, '""')}"`;
+            };
+
+            const csv = "\uFEFF" + rows.map(r => r.map(escapeCell).join(",")).join("\r\n");
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            const fileName = `${filenamePrefix}_${new Date().toISOString().split('T')[0]}.csv`;
+
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.style.display = "none";
+            a.href = url;
+            a.setAttribute("download", fileName);
+            document.body.appendChild(a);
+            a.click();
+
+            setTimeout(() => {
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            }, 1500);
+        } catch (err) {
+            // Fallback to server-side CSV export in Scorecard.gs
+            const excludeTest = document.getElementById('chkExcludeTest').checked;
+            const from = document.getElementById('fromDate').value;
+            const to   = document.getElementById('toDate').value;
+            const params = new URLSearchParams({
+                format: "csv",
+                view: activeView || "dept",
+                excludeTest: excludeTest ? "true" : "false"
+            });
+            if (from) params.append("from", from);
+            if (to) params.append("to", to);
+            window.open(`${WEB_APP_URL}?${params.toString()}`, "_blank");
+        }
     }
 </script>
 </body>
