@@ -5,54 +5,93 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Final Inspection & Sign-Off</title>
     <style>
-        :root { --primary: #2d3748; --primary-light: #edf2f7; --bg: #f4f6f8; --card-bg: #ffffff; --border: #e2e8f0; --text-dark: #1a202c; --text-muted: #4a5568; }
+        :root { --primary: #2d3748; --primary-light: #edf2f7; --accent: #2b6cb0; --bg: #f4f6f8; --card-bg: #ffffff; --border: #e2e8f0; --text-dark: #1a202c; --text-muted: #4a5568; }
         * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
         body { background-color: var(--bg); margin: 0; padding: 24px; color: var(--text-dark); }
-        .container { max-width: 1300px; margin: auto; }
+        .container { max-width: 1320px; margin: auto; }
         
-        .header-box { background: var(--card-bg); padding: 18px 24px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); display: flex; justify-content: space-between; align-items: center; }
+        .header-box { background: var(--card-bg); padding: 18px 24px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
         .header-box h2 { margin: 0; font-size: 20px; font-weight: 700; color: var(--text-dark); }
         
-        .controls-right { display: flex; align-items: center; gap: 16px; }
+        .controls-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
         .user-tag-box { display: flex; align-items: center; gap: 6px; background: #edf2f7; padding: 6px 12px; border-radius: 20px; border: 1px solid #cbd5e0; }
-        .user-tag-box label { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
-        .user-tag-box input { border: none; background: transparent; font-size: 13.5px; font-weight: 700; color: var(--primary); width: 140px; outline: none; }
+        .user-tag-box label { font-size: 11px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; white-space: nowrap; }
+        .user-tag-box input { border: none; background: transparent; font-size: 13.5px; font-weight: 700; color: var(--primary); width: 145px; outline: none; }
         
         .tab-group { display: flex; gap: 8px; background: #f1f5f9; padding: 4px; border-radius: 28px; }
         .tab-btn { border: none; background: transparent; padding: 8px 16px; border-radius: 24px; font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: all 0.2s; }
         .tab-btn.active { background: #ffffff; color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.08); font-weight: 700; }
 
-        .table-card { background: var(--card-bg); border-radius: 10px; border: 1px solid var(--border); overflow: hidden; margin-bottom: 24px; }
+        .search-bar {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+        }
+        .search-bar input { flex: 1; border: none; outline: none; font-size: 14px; color: var(--text-dark); background: transparent; }
+        .search-clear-btn { background: #edf2f7; border: none; border-radius: 6px; padding: 6px 12px; font-size: 12px; font-weight: 600; color: var(--text-muted); cursor: pointer; display: none; }
+
+        .table-card { background: var(--card-bg); border-radius: 10px; border: 1px solid var(--border); overflow-x: auto; margin-bottom: 24px; }
         table.master-table { width: 100%; border-collapse: collapse; font-size: 13px; text-align: left; }
-        table.master-table th { background: #f8fafc; color: var(--text-muted); padding: 12px 14px; border-bottom: 2px solid var(--border); text-transform: uppercase; font-size: 11.5px; }
+        table.master-table th { background: #f8fafc; color: var(--text-muted); padding: 12px 14px; border-bottom: 2px solid var(--border); text-transform: uppercase; font-size: 11.5px; white-space: nowrap; }
         table.master-table td { padding: 12px 14px; border-bottom: 1px solid var(--border); cursor: pointer; }
         table.master-table tr:hover td { background-color: #f1f5f9; }
         table.master-table tr.selected td { background-color: var(--primary-light); font-weight: 600; }
 
         .review-card { background: var(--card-bg); border-radius: 10px; border: 1px solid var(--border); padding: 24px; display: none; }
-        .section-title { font-size: 16px; font-weight: 700; margin-bottom: 20px; border-bottom: 1px solid #edf2f7; padding-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .section-title { font-size: 16px; font-weight: 700; margin-bottom: 18px; border-bottom: 1px solid #edf2f7; padding-bottom: 10px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
 
-        .link-btn { display: inline-flex; align-items: center; gap: 6px; color: #2b6cb0; font-weight: 600; font-size: 13px; text-decoration: none; padding: 8px 12px; background: #ebf8ff; border-radius: 6px; margin-right: 8px; margin-bottom: 8px;}
+        .link-btn { display: inline-flex; align-items: center; gap: 6px; color: #2b6cb0; font-weight: 600; font-size: 13px; text-decoration: none; padding: 8px 12px; background: #ebf8ff; border-radius: 6px; margin-right: 8px; margin-bottom: 8px; border: 1px solid #bee3f8; }
         .link-btn:hover { text-decoration: underline; }
+        .link-btn-green { background: #def7ec; color: #03543f; border-color: #bcf0da; }
         .no-doc { color: #a0aec0; font-size: 13px; }
 
-        .item-details-box { background: #ffffff; border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 20px; overflow-x: auto;}
+        .item-details-box { background: #ffffff; border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 20px; overflow-x: auto; }
         .box-title { font-size: 12.5px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
         
         table.items-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 900px; }
-        table.items-table th { background: #f8fafc; color: #475569; padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; font-size: 12px; font-weight: 700; white-space: nowrap;}
-        table.items-table td { padding: 16px 14px; border-bottom: 1px solid #f1f5f9; color: var(--text-dark); vertical-align: middle;}
+        table.items-table th { background: #f8fafc; color: #475569; padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; font-size: 12px; font-weight: 700; white-space: nowrap; }
+        table.items-table td { padding: 14px; border-bottom: 1px solid #f1f5f9; color: var(--text-dark); vertical-align: middle; }
         
-        .tag-heat { background: #f1f5f9; border: 1px solid #cbd5e0; padding: 6px 10px; border-radius: 6px; font-weight: 600; font-size: 12.5px; color: #4a5568; white-space: nowrap; display: inline-block;}
-        .tag-plate { background: #ebf8ff; color: #2b6cb0; border: 1px solid #bee3f8; padding: 6px 10px; border-radius: 6px; font-weight: 600; font-size: 12.5px; white-space: nowrap; display: inline-block;}
+        .tag-heat { background: #f1f5f9; border: 1px solid #cbd5e0; padding: 5px 9px; border-radius: 6px; font-weight: 600; font-size: 12px; color: #4a5568; white-space: nowrap; display: inline-block; }
+        .tag-plate { background: #ebf8ff; color: #2b6cb0; border: 1px solid #bee3f8; padding: 5px 9px; border-radius: 6px; font-weight: 600; font-size: 12px; white-space: nowrap; display: inline-block; }
         
         input[type="checkbox"] { cursor: pointer; transform: scale(1.2); }
 
-        .upload-box { background: #f8fafc; border: 2px dashed #cbd5e0; padding: 24px; border-radius: 8px; text-align: center; margin-bottom: 20px; }
-        
-        .btn-container { display: flex; gap: 14px; margin-top: 15px; }
-        .btn-action { flex: 1; padding: 14px; border: none; border-radius: 8px; font-size: 14.5px; font-weight: 700; cursor: pointer; color: #fff; background-color: #3182ce; transition: opacity 0.2s;}
+        .signoff-form-box { background: #f8fafc; border: 1px dashed #cbd5e0; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 16px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+        .field-group { display: flex; flex-direction: column; }
+        .field-group label { font-size: 11.5px; font-weight: 700; color: #4a5568; margin-bottom: 6px; text-transform: uppercase; }
+        .field-group input[type="text"], .field-group input[type="email"], .field-group input[type="file"] {
+            padding: 10px 12px; border: 1px solid #cbd5e0; border-radius: 6px; font-size: 14px; background: #fff; outline: none;
+        }
+        .field-group input:focus { border-color: var(--accent); }
+
+        .email-box { background: #ffffff; border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin-top: 14px; }
+        .email-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+        .email-title { font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase; }
+        .chk-inline { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--text-muted); cursor: pointer; }
+
+        .summary-banner {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e0;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 16px;
+            font-size: 13.5px;
+            line-height: 1.7;
+        }
+
+        .btn-container { display: flex; gap: 14px; margin-top: 15px; flex-wrap: wrap; }
+        .btn-action { flex: 1; min-width: 200px; padding: 14px; border: none; border-radius: 8px; font-size: 14.5px; font-weight: 700; cursor: pointer; color: #fff; background-color: #3182ce; transition: opacity 0.2s; }
         .btn-action:hover { opacity: 0.9; }
+        .btn-action:disabled { opacity: 0.55; cursor: not-allowed; }
         .btn-print { background-color: #4a5568; }
         .btn-whatsapp { background-color: #25D366; display: none; }
         
@@ -64,11 +103,11 @@
 
 <div class="container">
     <div class="header-box">
-        <h2>Final Inspection & Sign-Off</h2>
+        <h2>Final Inspection &amp; Sign-Off</h2>
         <div class="controls-right">
             <div class="user-tag-box">
-                <label>Inspector Name:</label>
-                <input type="text" id="formFilledBy" placeholder="Your Name" autocomplete="name">
+                <label>Person's Name:</label>
+                <input type="text" id="formPersonName" placeholder="Your Name" autocomplete="name">
             </div>
             <div class="tab-group">
                 <button class="tab-btn active" id="tabPending" onclick="switchTab('pending')">Pending Sign-off (<span id="pendingCount">0</span>)</button>
@@ -77,18 +116,26 @@
         </div>
     </div>
 
+    <div class="search-bar">
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="Search by Order ID, PO Number, Client, Inspector, Person's Name, Heat, Plate, or TC No..." oninput="handleSearch()">
+        <button type="button" id="searchClearBtn" class="search-clear-btn" onclick="clearSearch()">✕ Clear</button>
+    </div>
+
     <div class="table-card">
         <table class="master-table">
             <thead>
                 <tr>
+                    <th>Order ID</th>
                     <th>PO Number</th>
                     <th>Client Name</th>
                     <th>PO Date</th>
-                    <th>Items Ready</th>
+                    <th>Inspector / Person</th>
+                    <th>Status / Items</th>
                 </tr>
             </thead>
             <tbody id="ordersTableBody">
-                <tr><td colspan="4" class="empty-hint">Loading data...</td></tr>
+                <tr><td colspan="6" class="empty-hint">Loading data...</td></tr>
             </tbody>
         </table>
     </div>
@@ -96,23 +143,67 @@
     <div class="review-card" id="processingForm">
         <div class="section-title">
             <span id="dispTitle">Order Details</span>
-            <button class="btn-action btn-print" id="btnPrint" onclick="generatePrintableReport()" style="flex: none; padding: 8px 16px; font-size: 13px;">🖨️ Print Inspection Report</button>
+            <button class="btn-action btn-print" id="btnPrint" onclick="generatePrintableReport()" style="flex: none; padding: 9px 16px; font-size: 13px; min-width: auto;">🖨️ Automated Inspection Report</button>
         </div>
 
-        <div id="godownLinksContainer" style="margin-bottom: 20px;"><span class="no-doc">Loading documents...</span></div>
+        <div id="godownLinksContainer" style="margin-bottom: 18px;"><span class="no-doc">Loading documents...</span></div>
 
         <!-- Dynamic Container for Items Table -->
         <div id="itemsContainer"></div>
 
-        <div id="uploadSection" class="upload-box">
-            <label style="font-weight: 700; color: #2d3748; display: block; margin-bottom: 10px; font-size: 15px;">Upload Signed Inspection Report</label>
-            <input type="file" id="formUpload" accept="image/*, application/pdf">
+        <!-- Pending Sign-Off Form -->
+        <div id="uploadSection" class="signoff-form-box">
+            <div class="grid-2">
+                <div class="field-group">
+                    <label>Inspector Name (Entered in Godown Report) *</label>
+                    <input type="text" id="formInspectorName" list="inspectorHistoryList" placeholder="Enter Inspector Name">
+                    <datalist id="inspectorHistoryList"></datalist>
+                </div>
+                <div class="field-group">
+                    <label>Upload Signed Inspection Report (Optional — Auto PDF is always created)</label>
+                    <input type="file" id="formUpload" accept="image/*, application/pdf">
+                </div>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+                <label class="chk-inline">
+                    <input type="checkbox" id="chkAutoOpenReport" checked>
+                    Auto-open Printable Inspection Report right after saving
+                </label>
+            </div>
+
+            <div class="email-box">
+                <div class="email-head">
+                    <span class="email-title">✉️ Automated Report Email (Optional)</span>
+                    <label class="chk-inline">
+                        <input type="checkbox" id="chkSendEmail">
+                        Send Automated Report Email on Save
+                    </label>
+                </div>
+                <div class="grid-3">
+                    <div class="field-group">
+                        <label>Sender's Email</label>
+                        <input type="email" id="formSenderEmail" placeholder="qc@dmsonsmetal.com">
+                    </div>
+                    <div class="field-group">
+                        <label>Sales Person Email</label>
+                        <input type="email" id="formSalesEmail" placeholder="sales@dmsonsmetal.com">
+                    </div>
+                    <div class="field-group">
+                        <label>Client / Inspector Email</label>
+                        <input type="email" id="formClientEmail" placeholder="inspector@client.com">
+                    </div>
+                </div>
+            </div>
         </div>
 
-        <div id="completedLinks" style="display:none; margin-bottom: 20px;"></div>
+        <!-- Completed Tab Summary & Automated Report Links -->
+        <div id="completedSummary" class="summary-banner" style="display:none;"></div>
+        <div id="completedLinks" style="display:none; margin-bottom: 18px;"></div>
 
         <div class="btn-container">
-            <button class="btn-action" id="btnSave" onclick="saveToSheet()">Save Signed Report</button>
+            <button class="btn-action" id="btnSave" onclick="saveToSheet()">Complete &amp; Generate Automated Report</button>
+            <button class="btn-action btn-print" id="btnReprintCompleted" onclick="generatePrintableReport()" style="display:none;">🖨️ Re-Generate Automated Report</button>
             <button class="btn-action btn-whatsapp" id="btnWhatsApp" onclick="shareWhatsApp()">WhatsApp Share</button>
         </div>
         <div id="statusMsg"></div>
@@ -120,8 +211,8 @@
 </div>
 
 <script>
-    // ⚠️ PASTE YOUR ACTIVE REPORT APPS SCRIPT DEPLOYMENT URL HERE
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbw-fNees8y4byL9z0cmry3R1QyrStKyZOVrBSX1bLrgfw5ZMtC-AcOYOr1S3Ze9Ng/exec";
+    // ⚠️ ACTIVE REPORT APPS SCRIPT DEPLOYMENT URL
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz2NxeyNeh87h-jLp0iQpmqC9aK2K_91GtqH1ygYQkOCMcKPZF2GthYQWaAa3V1Z2_S/exec";
 
     let pendingOrders = [];
     let completedOrders = [];
@@ -129,26 +220,61 @@
     let selectedOrder = null;
 
     window.addEventListener('DOMContentLoaded', () => {
-        const savedName = localStorage.getItem("report_filled_by");
-        if (savedName) document.getElementById('formFilledBy').value = savedName;
+        const savedPerson = localStorage.getItem("report_person_name") || localStorage.getItem("report_filled_by");
+        if (savedPerson) document.getElementById('formPersonName').value = savedPerson;
+
+        const savedSender = localStorage.getItem("report_sender_email");
+        if (savedSender) document.getElementById('formSenderEmail').value = savedSender;
+
+        refreshInspectorDatalist();
         loadData();
     });
 
-    document.getElementById('formFilledBy').addEventListener('input', (e) => {
-        localStorage.setItem("report_filled_by", e.target.value.trim());
+    document.getElementById('formPersonName').addEventListener('input', (e) => {
+        localStorage.setItem("report_person_name", e.target.value.trim());
     });
+
+    document.getElementById('formSenderEmail').addEventListener('input', (e) => {
+        localStorage.setItem("report_sender_email", e.target.value.trim());
+    });
+
+    function refreshInspectorDatalist() {
+        const stored = JSON.parse(localStorage.getItem("report_inspector_history") || "[]");
+        const fromLogs = completedOrders
+            .map(o => (o.inspectorName || "").trim())
+            .filter(n => n && n !== "-");
+        const unique = Array.from(new Set([...stored, ...fromLogs]));
+        const dl = document.getElementById('inspectorHistoryList');
+        dl.innerHTML = unique.map(name => `<option value="${name.replace(/"/g, '&quot;')}">`).join('');
+    }
+
+    function rememberInspectorName(name) {
+        if (!name || name === "-") return;
+        const stored = JSON.parse(localStorage.getItem("report_inspector_history") || "[]");
+        const filtered = stored.filter(n => n.toLowerCase() !== name.toLowerCase());
+        filtered.unshift(name);
+        localStorage.setItem("report_inspector_history", JSON.stringify(filtered.slice(0, 25)));
+    }
 
     function loadData() {
         fetch(WEB_APP_URL)
             .then(res => res.json())
             .then(data => {
+                if (data.error) {
+                    document.getElementById('ordersTableBody').innerHTML =
+                        `<tr><td colspan="6" style="color:red; text-align:center; padding:24px;">Server Error: ${data.error}</td></tr>`;
+                    return;
+                }
                 pendingOrders = data.pending || [];
                 completedOrders = data.completed || [];
                 document.getElementById('pendingCount').textContent = pendingOrders.length;
                 document.getElementById('completedCount').textContent = completedOrders.length;
+                refreshInspectorDatalist();
                 renderTable();
-            }).catch(err => {
-                document.getElementById('ordersTableBody').innerHTML = `<tr><td colspan="4" style="color:red; text-align:center;">Failed to load data.</td></tr>`;
+            })
+            .catch(() => {
+                document.getElementById('ordersTableBody').innerHTML =
+                    `<tr><td colspan="6" style="color:red; text-align:center; padding:24px;">Failed to load data.</td></tr>`;
             });
     }
 
@@ -156,62 +282,102 @@
         currentTab = tab;
         document.getElementById('tabPending').classList.toggle('active', tab === 'pending');
         document.getElementById('tabCompleted').classList.toggle('active', tab === 'completed');
-        
+
         selectedOrder = null;
         document.getElementById('processingForm').style.display = 'none';
         renderTable();
     }
 
+    function handleSearch() {
+        const q = document.getElementById('searchInput').value.trim();
+        document.getElementById('searchClearBtn').style.display = q ? 'inline-block' : 'none';
+        renderTable();
+    }
+
+    function clearSearch() {
+        document.getElementById('searchInput').value = '';
+        document.getElementById('searchClearBtn').style.display = 'none';
+        renderTable();
+    }
+
+    function getFilteredList() {
+        const list = currentTab === 'pending' ? pendingOrders : completedOrders;
+        const q = document.getElementById('searchInput').value.trim().toLowerCase();
+        if (!q) return list;
+
+        return list.filter(ord => {
+            const itemsHay = (ord.itemList || []).map(it =>
+                `${it.grade || ""} ${it.make || ""} ${it.size || ""} ${it.heat || ""} ${it.plate || ""} ${it.tcNumber || ""}`
+            ).join(" ");
+            const hay = [
+                ord.orderId || "",
+                ord.poNumber || "",
+                ord.client || "",
+                ord.inspectorName || "",
+                ord.personName || "",
+                itemsHay
+            ].join(" ").toLowerCase();
+            return hay.includes(q);
+        });
+    }
+
     function renderTable() {
         const tbody = document.getElementById('ordersTableBody');
-        const list = currentTab === 'pending' ? pendingOrders : completedOrders;
+        const list = getFilteredList();
 
         if (list.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="4" class="empty-hint">No ${currentTab} orders found.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="6" class="empty-hint">No ${currentTab} orders found.</td></tr>`;
             return;
         }
 
         tbody.innerHTML = '';
-        list.forEach((order, index) => {
+        list.forEach(order => {
             const tr = document.createElement('tr');
+            if (selectedOrder === order) tr.classList.add('selected');
+
             if (currentTab === 'pending') {
                 tr.innerHTML = `
+                    <td><b style="color:#2b6cb0;">${order.orderId || "-"}</b></td>
                     <td><b>${order.poNumber}</b></td>
                     <td>${order.client}</td>
                     <td>${order.poDate}</td>
+                    <td><span style="color:#64748b;">Enter on Sign-Off</span></td>
                     <td><span style="color: #c53030; font-weight:700;">${order.itemList.length} Remaining</span></td>
                 `;
             } else {
+                const whoTxt = `Insp: <b>${order.inspectorName || "-"}</b><br><span style="font-size:11.5px; color:#64748b;">Person: ${order.personName || "-"}</span>`;
                 tr.innerHTML = `
+                    <td><b style="color:#2b6cb0;">${order.orderId || "-"}</b></td>
                     <td><b>${order.poNumber}</b></td>
                     <td>${order.client}</td>
                     <td>${order.poDate}</td>
+                    <td>${whoTxt}</td>
                     <td><span style="color: #38a169; font-weight:700;">${order.itemList.length} Items Signed</span></td>
                 `;
             }
-            tr.onclick = () => selectRow(index, tr);
+            tr.onclick = () => selectOrder(order, tr);
             tbody.appendChild(tr);
         });
     }
 
     function toggleAllCheckboxes(source) {
         const checkboxes = document.querySelectorAll('.item-checkbox');
-        for(let i = 0; i < checkboxes.length; i++) {
+        for (let i = 0; i < checkboxes.length; i++) {
             checkboxes[i].checked = source.checked;
         }
     }
 
-    function selectRow(index, rowEl) {
+    function selectOrder(order, rowEl) {
         document.querySelectorAll('#ordersTableBody tr').forEach(r => r.classList.remove('selected'));
         rowEl.classList.add('selected');
         document.getElementById('processingForm').style.display = 'block';
+        document.getElementById('statusMsg').style.display = 'none';
 
-        const list = currentTab === 'pending' ? pendingOrders : completedOrders;
-        selectedOrder = list[index];
+        selectedOrder = order;
 
         const linksContainer = document.getElementById('godownLinksContainer');
         linksContainer.innerHTML = '';
-        
+
         if (selectedOrder.poDocLink && selectedOrder.poDocLink.startsWith("http")) {
             linksContainer.innerHTML = `<a href="${selectedOrder.poDocLink}" target="_blank" class="link-btn">📄 Attached PO / Ref Doc</a>`;
         } else {
@@ -221,13 +387,20 @@
         const container = document.getElementById('itemsContainer');
 
         if (currentTab === 'pending') {
-            document.getElementById('dispTitle').textContent = `Order: ${selectedOrder.poNumber} - ${selectedOrder.client}`;
+            document.getElementById('dispTitle').textContent =
+                `Order: ${selectedOrder.poNumber} - ${selectedOrder.client} (${selectedOrder.orderId || "-"})`;
             document.getElementById('uploadSection').style.display = 'block';
             document.getElementById('btnSave').style.display = 'block';
-            document.getElementById('btnPrint').style.display = 'block';
+            document.getElementById('btnPrint').style.display = 'inline-flex';
+            document.getElementById('btnReprintCompleted').style.display = 'none';
             document.getElementById('btnWhatsApp').style.display = 'none';
+            document.getElementById('completedSummary').style.display = 'none';
             document.getElementById('completedLinks').style.display = 'none';
-            
+
+            document.getElementById('formInspectorName').value = '';
+            document.getElementById('formUpload').value = '';
+            document.getElementById('chkSendEmail').checked = false;
+
             let tableHtml = `
                 <div class="item-details-box">
                     <div class="box-title">
@@ -251,10 +424,12 @@
                         </thead>
                         <tbody>
             `;
-            
+
             selectedOrder.itemList.forEach((it, i) => {
-                let tcDocLink = it.tcFile && it.tcFile.startsWith("http") ? `<a href="${it.tcFile}" target="_blank" style="color:#3182ce; font-weight:600; text-decoration:underline;">View Document</a>` : "<span style='color:#a0aec0;'>-</span>";
-                
+                let tcDocLink = it.tcFile && it.tcFile.startsWith("http")
+                    ? `<a href="${it.tcFile}" target="_blank" style="color:#3182ce; font-weight:600; text-decoration:underline;">View Document</a>`
+                    : "<span style='color:#a0aec0;'>-</span>";
+
                 tableHtml += `
                     <tr>
                         <td><input type="checkbox" class="item-checkbox" value="${i}" checked></td>
@@ -273,13 +448,14 @@
             container.innerHTML = tableHtml;
 
         } else {
-            // UI adjustments for Completed Tab
-            document.getElementById('dispTitle').textContent = `Completed Report: ${selectedOrder.poNumber} - ${selectedOrder.client}`;
+            document.getElementById('dispTitle').textContent =
+                `Completed Report: ${selectedOrder.poNumber} - ${selectedOrder.client} (${selectedOrder.orderId || "-"})`;
             document.getElementById('uploadSection').style.display = 'none';
             document.getElementById('btnSave').style.display = 'none';
-            document.getElementById('btnPrint').style.display = 'none';
+            document.getElementById('btnPrint').style.display = 'inline-flex';
+            document.getElementById('btnReprintCompleted').style.display = 'block';
             document.getElementById('btnWhatsApp').style.display = 'block';
-            
+
             let tableHtml = `
                 <div class="item-details-box">
                     <div class="box-title">
@@ -303,9 +479,11 @@
                         </thead>
                         <tbody>
             `;
-            
+
             selectedOrder.itemList.forEach((it, i) => {
-                let tcDocLink = it.tcFile && it.tcFile.startsWith("http") ? `<a href="${it.tcFile}" target="_blank" style="color:#3182ce; font-weight:600; text-decoration:underline;">View Document</a>` : "<span style='color:#a0aec0;'>-</span>";
+                let tcDocLink = it.tcFile && it.tcFile.startsWith("http")
+                    ? `<a href="${it.tcFile}" target="_blank" style="color:#3182ce; font-weight:600; text-decoration:underline;">View Document</a>`
+                    : "<span style='color:#a0aec0;'>-</span>";
 
                 tableHtml += `
                     <tr>
@@ -323,32 +501,63 @@
             });
             tableHtml += `</tbody></table></div></div>`;
             container.innerHTML = tableHtml;
-            
+
+            const cSummary = document.getElementById('completedSummary');
+            cSummary.style.display = 'block';
+            cSummary.innerHTML = `
+                <div><b>Completed On:</b> ${selectedOrder.timestamp || "-"} &nbsp;&nbsp;|&nbsp;&nbsp; <b>Order ID:</b> ${selectedOrder.orderId || "-"}</div>
+                <div><b>Inspector Name:</b> ${selectedOrder.inspectorName || "-"} &nbsp;&nbsp;|&nbsp;&nbsp; <b>Person's Name:</b> ${selectedOrder.personName || "-"}</div>
+            `;
+
             const cLinks = document.getElementById('completedLinks');
-            cLinks.style.display = 'block';
-            cLinks.innerHTML = `<a href="${selectedOrder.signedFile}" target="_blank" style="display:inline-block; padding:8px 12px; background:#ebf8ff; color:#2b6cb0; font-weight:bold; text-decoration:none; border-radius:6px; border:1px solid #bee3f8;">📄 View Signed Report</a>`;
+            let linksHtml = '';
+            if (selectedOrder.autoReportFile && selectedOrder.autoReportFile.startsWith("http")) {
+                linksHtml += `<a href="${selectedOrder.autoReportFile}" target="_blank" class="link-btn">📑 View Auto-Generated PDF Report</a>`;
+            }
+            if (selectedOrder.signedFile && selectedOrder.signedFile.startsWith("http")) {
+                linksHtml += `<a href="${selectedOrder.signedFile}" target="_blank" class="link-btn link-btn-green">✍️ View Uploaded Signed Report</a>`;
+            }
+            if (linksHtml) {
+                cLinks.style.display = 'block';
+                cLinks.innerHTML = linksHtml;
+            } else {
+                cLinks.style.display = 'none';
+            }
         }
     }
 
-    function generatePrintableReport() {
+    function generatePrintableReport(overrideItems, overrideInspector, overridePerson, overrideDate) {
         if (!selectedOrder) return;
-        
-        const selectedIndices = Array.from(document.querySelectorAll('.item-checkbox:checked')).map(cb => parseInt(cb.value));
-        
-        if (selectedIndices.length === 0) {
-            return alert("Please select at least one item to include in the report.");
+
+        let itemsToPrint = overrideItems;
+        if (!itemsToPrint) {
+            if (currentTab === 'pending') {
+                const selectedIndices = Array.from(document.querySelectorAll('.item-checkbox:checked')).map(cb => parseInt(cb.value, 10));
+                if (selectedIndices.length === 0) {
+                    return alert("Please select at least one item to include in the report.");
+                }
+                itemsToPrint = selectedIndices.map(i => selectedOrder.itemList[i]);
+            } else {
+                itemsToPrint = selectedOrder.itemList || [];
+            }
         }
-        
-        let currentDate = new Date().toLocaleDateString('en-GB');
+
+        const reportDate = overrideDate ||
+            (currentTab === 'completed' && selectedOrder.timestamp ? selectedOrder.timestamp.split(' ')[0] : new Date().toLocaleDateString('en-GB'));
+
+        const personName = overridePerson ||
+            (currentTab === 'completed' ? selectedOrder.personName : document.getElementById('formPersonName').value.trim()) ||
+            '_________________';
+
+        const inspectorName = overrideInspector ||
+            (currentTab === 'completed' ? selectedOrder.inspectorName : document.getElementById('formInspectorName').value.trim()) ||
+            '_________________';
+
         let itemsHTML = '';
-        let displayIndex = 1;
-        
-        selectedIndices.forEach(i => {
-            let it = selectedOrder.itemList[i];
-            
+        itemsToPrint.forEach((it, idx) => {
             itemsHTML += `
                 <tr>
-                    <td>${displayIndex++}</td>
+                    <td>${idx + 1}</td>
                     <td>${it.size || "-"}</td>
                     <td>${it.heat || "-"}</td>
                     <td>${it.plate || "-"}</td>
@@ -359,7 +568,15 @@
             `;
         });
 
+        const orderIdRow = (selectedOrder.orderId && selectedOrder.orderId !== "-")
+            ? `<tr><td><b>Order ID:</b> ${selectedOrder.orderId}</td><td></td></tr>`
+            : "";
+
         const printWindow = window.open('', '_blank');
+        if (!printWindow) {
+            return alert("Pop-up blocked! Please allow pop-ups for this site to view/print the Automated Inspection Report.");
+        }
+
         printWindow.document.write(`
             <html>
             <head>
@@ -373,15 +590,15 @@
                     .meta-table { width: 100%; border: none; margin-bottom: 15px; font-size: 13px; }
                     .meta-table td { padding: 4px; }
                     
-                    .data-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 12px; text-align: center;}
+                    .data-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 12px; text-align: center; }
                     .data-table th, .data-table td { border: 1px solid #000; padding: 6px; }
                     .data-table th { font-weight: bold; background-color: #f2f2f2; }
                     
                     .notes-box { border: 1px solid #000; padding: 10px; margin-bottom: 20px; font-size: 12px; }
-                    .notes-box h4 { margin: 0 0 5px 0; font-size: 12px; text-decoration: underline;}
+                    .notes-box h4 { margin: 0 0 5px 0; font-size: 12px; text-decoration: underline; }
                     
                     .footer-grid { display: flex; justify-content: space-between; border: 1px solid #000; }
-                    .footer-box { padding: 10px; width: 33%; border-right: 1px solid #000; }
+                    .footer-box { padding: 10px; width: 33.3%; border-right: 1px solid #000; }
                     .footer-box:last-child { border-right: none; text-align: center; }
                     .sign-space { height: 60px; }
                 </style>
@@ -389,19 +606,20 @@
             <body>
                 <div class="header">
                     <h2>DM SONS METAL PVT LTD, SURVEY NO-99, VAVANJE VILLAGE, TALOJA</h2>
-                    <h3>OFFER LIST/ INSPECTION REPORT</h3>
+                    <h3>OFFER LIST / INSPECTION REPORT</h3>
                 </div>
 
                 <table class="meta-table">
                     <tr>
                         <td width="60%"><b>Client Name:</b> ${selectedOrder.client}</td>
-                        <td width="40%"><b>Inspection Date:</b> ${currentDate}</td>
+                        <td width="40%"><b>Inspection Date:</b> ${reportDate}</td>
                     </tr>
                     <tr>
                         <td><b>PO No:</b> ${selectedOrder.poNumber}</td>
-			            <td><b>PO Date:</b> ${selectedOrder.poDate}</td>
+                        <td><b>PO Date:</b> ${selectedOrder.poDate}</td>
                     </tr>
-                  </table>
+                    ${orderIdRow}
+                </table>
 
                 <table class="data-table">
                     <thead>
@@ -430,9 +648,14 @@
 
                 <div class="footer-grid">
                     <div class="footer-box">
+                        <b>Prepared / Logged By:</b><br><br>
+                        Name: ${personName}<br><br>
+                        Date: ${reportDate}
+                    </div>
+                    <div class="footer-box">
                         <b>Inspected By:</b><br><br>
-                        Name: ${document.getElementById('formFilledBy').value || '_________________'}<br><br>
-                        contact No: ________________
+                        Name: ${inspectorName}<br><br>
+                        Contact No: ________________
                     </div>
                     <div class="footer-box">
                         <div class="sign-space"></div>
@@ -443,55 +666,98 @@
             </html>
         `);
         printWindow.document.close();
-        setTimeout(() => { printWindow.print(); }, 500);
+        setTimeout(() => { printWindow.print(); }, 450);
+    }
+
+    function readFileAsBase64(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve({
+                name: file.name,
+                type: file.type,
+                base64: reader.result.split(',')[1]
+            });
+            reader.onerror = () => reject(new Error("Failed to read uploaded file."));
+            reader.readAsDataURL(file);
+        });
     }
 
     async function saveToSheet() {
         if (!selectedOrder) return;
-        const filledBy = document.getElementById('formFilledBy').value.trim();
+        const personName = document.getElementById('formPersonName').value.trim();
+        const inspectorName = document.getElementById('formInspectorName').value.trim();
         const fileInput = document.getElementById('formUpload');
-        
-        const selectedIndices = Array.from(document.querySelectorAll('.item-checkbox:checked')).map(cb => parseInt(cb.value));
+        const autoOpen = document.getElementById('chkAutoOpenReport').checked;
+        const sendEmail = document.getElementById('chkSendEmail').checked;
+        const senderEmail = document.getElementById('formSenderEmail').value.trim();
+        const salesEmail = document.getElementById('formSalesEmail').value.trim();
+        const clientEmail = document.getElementById('formClientEmail').value.trim();
+
+        const selectedIndices = Array.from(document.querySelectorAll('.item-checkbox:checked')).map(cb => parseInt(cb.value, 10));
         if (selectedIndices.length === 0) return alert("Please select at least one item to save in this report.");
-        
-        if (!filledBy) return alert("Please enter the Inspector Name.");
-        if (fileInput.files.length === 0) return alert("Please upload the signed document.");
+        if (!personName) return alert("Please enter your name in 'Person's Name' at the top.");
+        if (!inspectorName) return alert("Please enter the Inspector Name.");
+
+        if (fileInput.files.length === 0) {
+            const proceedWithoutScan = confirm("No scanned signed file selected. Complete order and generate the Automated Inspection Report PDF?");
+            if (!proceedWithoutScan) return;
+        }
 
         const statusMsg = document.getElementById('statusMsg');
         const btnSave = document.getElementById('btnSave');
 
-        statusMsg.style.display = "block"; statusMsg.style.color = "#2b6cb0";
-        statusMsg.textContent = "Uploading Signed Document... Please wait.";
+        statusMsg.style.display = "block";
+        statusMsg.style.color = "#2b6cb0";
+        statusMsg.textContent = "Generating Automated Inspection Report & Saving... Please wait.";
         btnSave.disabled = true;
 
         try {
-            const file = fileInput.files[0];
-            const reader = new FileReader();
-            
+            let fileData = null;
+            if (fileInput.files.length > 0) {
+                fileData = await readFileAsBase64(fileInput.files[0]);
+            }
+
             const itemsToSave = selectedIndices.map(i => selectedOrder.itemList[i]);
-            
-            reader.onload = async function() {
-                const base64Data = reader.result.split(',')[1];
-                const fileData = { name: file.name, type: file.type, base64: base64Data };
+            rememberInspectorName(inspectorName);
 
-                await fetch(WEB_APP_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ 
-                        orderRecord: { poNumber: selectedOrder.poNumber, client: selectedOrder.client, poDate: selectedOrder.poDate }, 
-                        selectedItems: itemsToSave,
-                        fileData: fileData, 
-                        filledBy: filledBy 
-                    })
-                });
+            const res = await fetch(WEB_APP_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                    orderRecord: {
+                        orderId: selectedOrder.orderId,
+                        poNumber: selectedOrder.poNumber,
+                        client: selectedOrder.client,
+                        poDate: selectedOrder.poDate,
+                        poDocLink: selectedOrder.poDocLink
+                    },
+                    selectedItems: itemsToSave,
+                    fileData: fileData,
+                    inspectorName: inspectorName,
+                    personName: personName,
+                    sendEmail: sendEmail,
+                    senderEmail: senderEmail,
+                    salesEmail: salesEmail,
+                    clientEmail: clientEmail
+                })
+            });
 
-                statusMsg.style.color = "#38a169"; statusMsg.textContent = "Saved Successfully!";
-                setTimeout(() => { location.reload(); }, 1500);
-            };
-            reader.readAsDataURL(file);
+            const result = await res.json();
+            if (!result.success) throw new Error(result.error || "Save failed");
+
+            statusMsg.style.color = "#38a169";
+            statusMsg.textContent = "Completed & Automated Report Generated! " +
+                (sendEmail ? "(" + (result.emailNote || "") + ")" : "");
+
+            if (autoOpen) {
+                generatePrintableReport(itemsToSave, inspectorName, personName, result.reportDate);
+            }
+
+            setTimeout(() => { location.reload(); }, 1800);
 
         } catch (error) {
-            statusMsg.style.color = "#e53e3e"; statusMsg.textContent = error.message;
+            statusMsg.style.color = "#e53e3e";
+            statusMsg.textContent = "Error: " + error.message;
             btnSave.disabled = false;
         }
     }
@@ -499,20 +765,28 @@
     function shareWhatsApp() {
         if (!selectedOrder) return;
         let msg = `*✅ Physical Inspection & Sign-off Completed*\n_${selectedOrder.timestamp}_\n\n`;
+        if (selectedOrder.orderId && selectedOrder.orderId !== "-") {
+            msg += `*Order ID:* ${selectedOrder.orderId}\n`;
+        }
         msg += `*Client Name:* ${selectedOrder.client}\n`;
         msg += `*PO Number:* ${selectedOrder.poNumber}\n`;
+        msg += `*Inspector Name:* ${selectedOrder.inspectorName || "-"}\n`;
+        msg += `*Person's Name:* ${selectedOrder.personName || "-"}\n`;
+
         if (selectedOrder.poDocLink && selectedOrder.poDocLink.startsWith("http")) {
             msg += `*📄 PO Document:* ${selectedOrder.poDocLink}\n`;
         }
-        msg += `*Inspector Name:* ${selectedOrder.filledBy}\n\n`;
-        
-        msg += `*📦 Items Signed Off (${selectedOrder.itemList.length}):*\n`;
+
+        msg += `\n*📦 Items Signed Off (${selectedOrder.itemList.length}):*\n`;
         selectedOrder.itemList.forEach(it => {
             msg += `• Heat: ${it.heat || '-'} | Plate: ${it.plate || '-'} | TC: ${it.tcNumber || '-'}\n`;
         });
-        
+
+        if (selectedOrder.autoReportFile && selectedOrder.autoReportFile.startsWith("http")) {
+            msg += `\n*📑 Automated Inspection Report (PDF):*\n${selectedOrder.autoReportFile}\n`;
+        }
         if (selectedOrder.signedFile && selectedOrder.signedFile.startsWith("http")) {
-            msg += `\n*📄 Signed Inspection Report:*\n${selectedOrder.signedFile}\n`;
+            msg += `\n*✍️ Signed Inspection Report:*\n${selectedOrder.signedFile}\n`;
         }
         window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
