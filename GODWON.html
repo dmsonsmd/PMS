@@ -710,7 +710,7 @@
             msg += `\n*Piece #${i+1}:*\n`;
             msg += `• Heat: ${hVal} | Plate: ${pVal}\n`;
             
-         (photos[i] && photos[i].startsWith("http")) {
+            if (photos[i] && photos[i].startsWith("http")) {
                 msg += `• 📷 Photo: ${photos[i]}\n`;
             }
         }
