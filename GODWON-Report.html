@@ -8,7 +8,7 @@
         :root { --primary: #2d3748; --primary-light: #edf2f7; --accent: #2b6cb0; --bg: #f4f6f8; --card-bg: #ffffff; --border: #e2e8f0; --text-dark: #1a202c; --text-muted: #4a5568; }
         * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
         body { background-color: var(--bg); margin: 0; padding: 24px; color: var(--text-dark); }
-        .container { max-width: 1320px; margin: auto; }
+        .container { max-width: 1340px; margin: auto; }
         
         .header-box { background: var(--card-bg); padding: 18px 24px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.04); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
         .header-box h2 { margin: 0; font-size: 20px; font-weight: 700; color: var(--text-dark); }
@@ -52,15 +52,55 @@
         .no-doc { color: #a0aec0; font-size: 13px; }
 
         .item-details-box { background: #ffffff; border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 20px; overflow-x: auto; }
-        .box-title { font-size: 12.5px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+        .box-title { font-size: 12.5px; font-weight: 700; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
         
-        table.items-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 900px; }
-        table.items-table th { background: #f8fafc; color: #475569; padding: 12px 14px; border-bottom: 1px solid var(--border); text-align: left; font-size: 12px; font-weight: 700; white-space: nowrap; }
-        table.items-table td { padding: 14px; border-bottom: 1px solid #f1f5f9; color: var(--text-dark); vertical-align: middle; }
+        .bulk-btns { display: flex; gap: 8px; align-items: center; }
+        .mini-btn { border: 1px solid #cbd5e0; background: #f8fafc; color: #334155; padding: 4px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+        .mini-btn:hover { background: #e2e8f0; }
+
+        table.items-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 980px; }
+        table.items-table th { background: #f8fafc; color: #475569; padding: 12px 12px; border-bottom: 1px solid var(--border); text-align: left; font-size: 12px; font-weight: 700; white-space: nowrap; }
+        table.items-table td { padding: 13px 12px; border-bottom: 1px solid #f1f5f9; color: var(--text-dark); vertical-align: middle; }
+        table.items-table tr.row-rejected td { background-color: #fff5f5; }
         
         .tag-heat { background: #f1f5f9; border: 1px solid #cbd5e0; padding: 5px 9px; border-radius: 6px; font-weight: 600; font-size: 12px; color: #4a5568; white-space: nowrap; display: inline-block; }
         .tag-plate { background: #ebf8ff; color: #2b6cb0; border: 1px solid #bee3f8; padding: 5px 9px; border-radius: 6px; font-weight: 600; font-size: 12px; white-space: nowrap; display: inline-block; }
         
+        .decision-btn {
+            border: 1px solid #86efac;
+            background: #dcfce7;
+            color: #15803d;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.15s;
+        }
+        .decision-btn.rejected {
+            border-color: #fca5a5;
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .badge-acc { background: #dcfce7; color: #15803d; padding: 3px 9px; border-radius: 12px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+        .badge-rej { background: #fee2e2; color: #b91c1c; padding: 3px 9px; border-radius: 12px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+
+        .rejection-panel {
+            display: none;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+        .rejection-panel label { font-size: 12px; font-weight: 800; color: #991b1b; text-transform: uppercase; display: block; margin-bottom: 8px; }
+        .rejection-panel input { width: 100%; padding: 10px 12px; border: 1px solid #fca5a5; border-radius: 6px; font-size: 14px; background: #fff; outline: none; }
+        .rej-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .rej-chip { border: 1px solid #fca5a5; background: #fff; color: #b91c1c; padding: 4px 10px; border-radius: 14px; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+        .rej-chip:hover { background: #fee2e2; }
+
         input[type="checkbox"] { cursor: pointer; transform: scale(1.2); }
 
         .signoff-form-box { background: #f8fafc; border: 1px dashed #cbd5e0; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
@@ -151,6 +191,19 @@
         <!-- Dynamic Container for Items Table -->
         <div id="itemsContainer"></div>
 
+        <!-- Rejection Reason Box (auto-appears when 1 or more items are marked Rejected) -->
+        <div id="rejectionBox" class="rejection-panel">
+            <label>⚠️ Rejection Reason / Defect Notes (Rejected items will automatically reappear in Godown Processing for new Heat &amp; Plate No.) *</label>
+            <input type="text" id="formRejectionReason" placeholder="Enter reason for inspector rejection...">
+            <div class="rej-chips">
+                <button type="button" class="rej-chip" onclick="setRejReason('Surface Defect / Pitting')">Surface Defect / Pitting</button>
+                <button type="button" class="rej-chip" onclick="setRejReason('Dimension / Thickness Out of Tolerance')">Dimension / Thickness Out of Tolerance</button>
+                <button type="button" class="rej-chip" onclick="setRejReason('MTC / Heat Number Mismatch')">MTC / Heat Number Mismatch</button>
+                <button type="button" class="rej-chip" onclick="setRejReason('UT / Mechanical Test Failure')">UT / Mechanical Test Failure</button>
+                <button type="button" class="rej-chip" onclick="setRejReason('Plate Bent / Edge Damage')">Plate Bent / Edge Damage</button>
+            </div>
+        </div>
+
         <!-- Pending Sign-Off Form -->
         <div id="uploadSection" class="signoff-form-box">
             <div class="grid-2">
@@ -211,8 +264,7 @@
 </div>
 
 <script>
-    // ⚠️ ACTIVE REPORT APPS SCRIPT DEPLOYMENT URL
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbz2NxeyNeh87h-jLp0iQpmqC9aK2K_91GtqH1ygYQkOCMcKPZF2GthYQWaAa3V1Z2_S/exec";
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbzNY9WfQP5IdcyxHsar2AsTwnHAO-rLIBmuDYrRQAWQAM1n5JP1Py1WwyrJUMdUWIHE/exec";
 
     let pendingOrders = [];
     let completedOrders = [];
@@ -346,13 +398,18 @@
                 `;
             } else {
                 const whoTxt = `Insp: <b>${order.inspectorName || "-"}</b><br><span style="font-size:11.5px; color:#64748b;">Person: ${order.personName || "-"}</span>`;
+                const accCnt = order.itemList.filter(x => (x.status || "ACCEPTED") !== "REJECTED").length;
+                const rejCnt = order.itemList.filter(x => (x.status || "") === "REJECTED").length;
+                const statTxt = rejCnt > 0
+                    ? `<span style="color:#15803d; font-weight:700;">${accCnt} Accepted</span> • <span style="color:#b91c1c; font-weight:700;">${rejCnt} Rejected</span>`
+                    : `<span style="color:#38a169; font-weight:700;">${accCnt} Items Signed</span>`;
                 tr.innerHTML = `
                     <td><b style="color:#2b6cb0;">${order.orderId || "-"}</b></td>
                     <td><b>${order.poNumber}</b></td>
                     <td>${order.client}</td>
                     <td>${order.poDate}</td>
                     <td>${whoTxt}</td>
-                    <td><span style="color: #38a169; font-weight:700;">${order.itemList.length} Items Signed</span></td>
+                    <td>${statTxt}</td>
                 `;
             }
             tr.onclick = () => selectOrder(order, tr);
@@ -364,6 +421,78 @@
         const checkboxes = document.querySelectorAll('.item-checkbox');
         for (let i = 0; i < checkboxes.length; i++) {
             checkboxes[i].checked = source.checked;
+        }
+        updateDecisionSummary();
+    }
+
+    function toggleItemDecision(idx) {
+        if (!selectedOrder || !selectedOrder.itemList[idx]) return;
+        const item = selectedOrder.itemList[idx];
+        item.decision = (item.decision === "REJECTED") ? "ACCEPTED" : "REJECTED";
+
+        // Automatically select the checkbox if user toggled status
+        const cb = document.querySelector(`.item-checkbox[value="${idx}"]`);
+        if (cb && !cb.checked) cb.checked = true;
+
+        const btn = document.getElementById(`decBtn_${idx}`);
+        const tr = document.getElementById(`itemRow_${idx}`);
+        if (btn) {
+            const isRej = item.decision === "REJECTED";
+            btn.classList.toggle("rejected", isRej);
+            btn.textContent = isRej ? "❌ Rejected (Rework)" : "✅ Accepted";
+        }
+        if (tr) {
+            tr.classList.toggle("row-rejected", item.decision === "REJECTED");
+        }
+        updateDecisionSummary();
+    }
+
+    function setAllDecisions(status) {
+        if (!selectedOrder) return;
+        selectedOrder.itemList.forEach((it, idx) => {
+            it.decision = status;
+            const btn = document.getElementById(`decBtn_${idx}`);
+            const tr = document.getElementById(`itemRow_${idx}`);
+            if (btn) {
+                btn.classList.toggle("rejected", status === "REJECTED");
+                btn.textContent = status === "REJECTED" ? "❌ Rejected (Rework)" : "✅ Accepted";
+            }
+            if (tr) {
+                tr.classList.toggle("row-rejected", status === "REJECTED");
+            }
+        });
+        updateDecisionSummary();
+    }
+
+    function setRejReason(text) {
+        document.getElementById('formRejectionReason').value = text;
+    }
+
+    function updateDecisionSummary() {
+        if (!selectedOrder || currentTab !== 'pending') return;
+        const selectedIndices = Array.from(document.querySelectorAll('.item-checkbox:checked')).map(cb => parseInt(cb.value, 10));
+        let accCount = 0;
+        let rejCount = 0;
+        selectedIndices.forEach(i => {
+            if ((selectedOrder.itemList[i].decision || "ACCEPTED") === "REJECTED") rejCount++;
+            else accCount++;
+        });
+
+        const rejBox = document.getElementById('rejectionBox');
+        const btnSave = document.getElementById('btnSave');
+        const countLabel = document.getElementById('selectedSummaryLabel');
+
+        rejBox.style.display = rejCount > 0 ? 'block' : 'none';
+        if (countLabel) {
+            countLabel.innerHTML = `<span style="color:#15803d;">${accCount} ACCEPTED</span> &nbsp;|&nbsp; <span style="color:#b91c1c;">${rejCount} REJECTED</span>`;
+        }
+
+        if (rejCount > 0 && accCount > 0) {
+            btnSave.textContent = `Save ${accCount} Accepted & Send ${rejCount} Rejected to Godown`;
+        } else if (rejCount > 0 && accCount === 0) {
+            btnSave.textContent = `Send ${rejCount} Rejected Item(s) Back to Godown Processing`;
+        } else {
+            btnSave.textContent = "Complete & Generate Automated Report";
         }
     }
 
@@ -387,9 +516,12 @@
         const container = document.getElementById('itemsContainer');
 
         if (currentTab === 'pending') {
+            selectedOrder.itemList.forEach(it => { it.decision = "ACCEPTED"; });
+
             document.getElementById('dispTitle').textContent =
                 `Order: ${selectedOrder.poNumber} - ${selectedOrder.client} (${selectedOrder.orderId || "-"})`;
             document.getElementById('uploadSection').style.display = 'block';
+            document.getElementById('rejectionBox').style.display = 'none';
             document.getElementById('btnSave').style.display = 'block';
             document.getElementById('btnPrint').style.display = 'inline-flex';
             document.getElementById('btnReprintCompleted').style.display = 'none';
@@ -398,20 +530,26 @@
             document.getElementById('completedLinks').style.display = 'none';
 
             document.getElementById('formInspectorName').value = '';
+            document.getElementById('formRejectionReason').value = '';
             document.getElementById('formUpload').value = '';
             document.getElementById('chkSendEmail').checked = false;
 
             let tableHtml = `
                 <div class="item-details-box">
                     <div class="box-title">
-                        <span>SELECT ITEMS TO INCLUDE IN REPORT</span>
-                        <span style="color: #3182ce;">${selectedOrder.itemList.length} ITEMS REMAINING</span>
+                        <span>SELECT ITEMS &amp; CLICK DECISION TO MARK ACCEPTED OR REJECTED</span>
+                        <div class="bulk-btns">
+                            <span id="selectedSummaryLabel" style="margin-right:8px;"></span>
+                            <button type="button" class="mini-btn" onclick="setAllDecisions('ACCEPTED')">All Accepted</button>
+                            <button type="button" class="mini-btn" onclick="setAllDecisions('REJECTED')">All Rejected</button>
+                        </div>
                     </div>
                     <div style="overflow-x: auto;">
                     <table class="items-table">
                         <thead>
                             <tr>
                                 <th style="width: 40px;"><input type="checkbox" id="selectAllCheckbox" checked onchange="toggleAllCheckboxes(this)"></th>
+                                <th>Inspector Decision</th>
                                 <th>Grade</th>
                                 <th>Make</th>
                                 <th>Size</th>
@@ -431,8 +569,9 @@
                     : "<span style='color:#a0aec0;'>-</span>";
 
                 tableHtml += `
-                    <tr>
-                        <td><input type="checkbox" class="item-checkbox" value="${i}" checked></td>
+                    <tr id="itemRow_${i}">
+                        <td><input type="checkbox" class="item-checkbox" value="${i}" checked onchange="updateDecisionSummary()"></td>
+                        <td><button type="button" id="decBtn_${i}" class="decision-btn" onclick="toggleItemDecision(${i})">✅ Accepted</button></td>
                         <td style="font-weight: 600;">${it.grade || "-"}</td>
                         <td style="font-weight: 600; color: #4a5568;">${it.make || "-"}</td>
                         <td>${it.size || "-"}</td>
@@ -446,11 +585,13 @@
             });
             tableHtml += `</tbody></table></div></div>`;
             container.innerHTML = tableHtml;
+            updateDecisionSummary();
 
         } else {
             document.getElementById('dispTitle').textContent =
                 `Completed Report: ${selectedOrder.poNumber} - ${selectedOrder.client} (${selectedOrder.orderId || "-"})`;
             document.getElementById('uploadSection').style.display = 'none';
+            document.getElementById('rejectionBox').style.display = 'none';
             document.getElementById('btnSave').style.display = 'none';
             document.getElementById('btnPrint').style.display = 'inline-flex';
             document.getElementById('btnReprintCompleted').style.display = 'block';
@@ -459,14 +600,15 @@
             let tableHtml = `
                 <div class="item-details-box">
                     <div class="box-title">
-                        <span>SIGNED ITEMS (COMPLETED REPORT)</span>
-                        <span style="color: #38a169;">${selectedOrder.itemList.length} ITEMS LOGGED</span>
+                        <span>REVIEWED ITEMS (COMPLETED LOG)</span>
+                        <span style="color: #38a169;">${selectedOrder.itemList.length} ITEM(S)</span>
                     </div>
                     <div style="overflow-x: auto;">
                     <table class="items-table">
                         <thead>
                             <tr>
                                 <th style="width: 40px;">#</th>
+                                <th>Status</th>
                                 <th>Grade</th>
                                 <th>Make</th>
                                 <th>Size</th>
@@ -481,13 +623,18 @@
             `;
 
             selectedOrder.itemList.forEach((it, i) => {
+                const isRej = (it.status || "").toUpperCase() === "REJECTED";
+                const statusBadge = isRej
+                    ? `<span class="badge-rej">❌ REJECTED (Rework)</span>`
+                    : `<span class="badge-acc">✅ ACCEPTED</span>`;
                 let tcDocLink = it.tcFile && it.tcFile.startsWith("http")
                     ? `<a href="${it.tcFile}" target="_blank" style="color:#3182ce; font-weight:600; text-decoration:underline;">View Document</a>`
                     : "<span style='color:#a0aec0;'>-</span>";
 
                 tableHtml += `
-                    <tr>
+                    <tr class="${isRej ? 'row-rejected' : ''}">
                         <td>${i + 1}</td>
+                        <td>${statusBadge}</td>
                         <td style="font-weight: 600;">${it.grade || "-"}</td>
                         <td style="font-weight: 600; color: #4a5568;">${it.make || "-"}</td>
                         <td>${it.size || "-"}</td>
@@ -504,9 +651,13 @@
 
             const cSummary = document.getElementById('completedSummary');
             cSummary.style.display = 'block';
+            const rejLine = (selectedOrder.rejectionReason && selectedOrder.rejectionReason !== "-")
+                ? `<div style="color:#b91c1c;"><b>Rejection Reason (Sent to Godown Rework):</b> ${selectedOrder.rejectionReason}</div>`
+                : "";
             cSummary.innerHTML = `
                 <div><b>Completed On:</b> ${selectedOrder.timestamp || "-"} &nbsp;&nbsp;|&nbsp;&nbsp; <b>Order ID:</b> ${selectedOrder.orderId || "-"}</div>
                 <div><b>Inspector Name:</b> ${selectedOrder.inspectorName || "-"} &nbsp;&nbsp;|&nbsp;&nbsp; <b>Person's Name:</b> ${selectedOrder.personName || "-"}</div>
+                ${rejLine}
             `;
 
             const cLinks = document.getElementById('completedLinks');
@@ -526,20 +677,36 @@
         }
     }
 
-    function generatePrintableReport(overrideItems, overrideInspector, overridePerson, overrideDate) {
+    function generatePrintableReport(overrideAccepted, overrideRejected, overrideReason, overrideInspector, overridePerson, overrideDate) {
         if (!selectedOrder) return;
 
-        let itemsToPrint = overrideItems;
-        if (!itemsToPrint) {
+        let acceptedToPrint = overrideAccepted;
+        let rejectedList = overrideRejected || [];
+        let rejReason = overrideReason || "";
+
+        if (!acceptedToPrint) {
             if (currentTab === 'pending') {
                 const selectedIndices = Array.from(document.querySelectorAll('.item-checkbox:checked')).map(cb => parseInt(cb.value, 10));
                 if (selectedIndices.length === 0) {
-                    return alert("Please select at least one item to include in the report.");
+                    return alert("Please select at least one item.");
                 }
-                itemsToPrint = selectedIndices.map(i => selectedOrder.itemList[i]);
+                acceptedToPrint = [];
+                rejectedList = [];
+                selectedIndices.forEach(i => {
+                    const it = selectedOrder.itemList[i];
+                    if ((it.decision || "ACCEPTED") === "REJECTED") rejectedList.push(it);
+                    else acceptedToPrint.push(it);
+                });
+                rejReason = document.getElementById('formRejectionReason').value.trim();
             } else {
-                itemsToPrint = selectedOrder.itemList || [];
+                acceptedToPrint = (selectedOrder.itemList || []).filter(it => (it.status || "ACCEPTED") !== "REJECTED");
+                rejectedList = (selectedOrder.itemList || []).filter(it => (it.status || "") === "REJECTED");
+                rejReason = selectedOrder.rejectionReason && selectedOrder.rejectionReason !== "-" ? selectedOrder.rejectionReason : "";
             }
+        }
+
+        if (acceptedToPrint.length === 0) {
+            return alert("There are no Accepted items to print in the Offer List / Inspection Report (all selected items are marked Rejected).");
         }
 
         const reportDate = overrideDate ||
@@ -554,7 +721,7 @@
             '_________________';
 
         let itemsHTML = '';
-        itemsToPrint.forEach((it, idx) => {
+        acceptedToPrint.forEach((it, idx) => {
             itemsHTML += `
                 <tr>
                     <td>${idx + 1}</td>
@@ -572,6 +739,12 @@
             ? `<tr><td><b>Order ID:</b> ${selectedOrder.orderId}</td><td></td></tr>`
             : "";
 
+        let remarksLine = "__________________________________________________________________";
+        if (rejectedList.length > 0) {
+            const rejPlates = rejectedList.map(r => `Heat ${r.heat || "-"} / Plate ${r.plate || "-"}`).join(", ");
+            remarksLine = `Rejected & Returned to Godown (${rejPlates})${rejReason ? " - Reason: " + rejReason : ""}`;
+        }
+
         const printWindow = window.open('', '_blank');
         if (!printWindow) {
             return alert("Pop-up blocked! Please allow pop-ups for this site to view/print the Automated Inspection Report.");
@@ -586,17 +759,13 @@
                     .header { text-align: center; margin-bottom: 20px; }
                     .header h2 { margin: 0; font-size: 18px; text-decoration: underline; }
                     .header h3 { margin: 5px 0; font-size: 14px; text-decoration: underline; }
-                    
                     .meta-table { width: 100%; border: none; margin-bottom: 15px; font-size: 13px; }
                     .meta-table td { padding: 4px; }
-                    
                     .data-table { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 12px; text-align: center; }
                     .data-table th, .data-table td { border: 1px solid #000; padding: 6px; }
                     .data-table th { font-weight: bold; background-color: #f2f2f2; }
-                    
                     .notes-box { border: 1px solid #000; padding: 10px; margin-bottom: 20px; font-size: 12px; }
                     .notes-box h4 { margin: 0 0 5px 0; font-size: 12px; text-decoration: underline; }
-                    
                     .footer-grid { display: flex; justify-content: space-between; border: 1px solid #000; }
                     .footer-box { padding: 10px; width: 33.3%; border-right: 1px solid #000; }
                     .footer-box:last-child { border-right: none; text-align: center; }
@@ -643,7 +812,7 @@
                     <p style="margin: 3px 0;">1. Overall dimensions verified as noted above, Thickness verified by 'D' Meter/Vernier and found Satisfactory.</p>
                     <p style="margin: 3px 0;">2. Identification Marking/Stenciling correlated with MTC.</p>
                     <p style="margin: 3px 0;">3. Overall surface finish visually checked and found no surface damage, no atmospheric rust no pitting-satisfactory.</p>
-                    <p style="margin-top: 15px;"><b>REMARKS IF ANY - </b> __________________________________________________________________</p>
+                    <p style="margin-top: 15px;"><b>REMARKS IF ANY - </b> ${remarksLine}</p>
                 </div>
 
                 <div class="footer-grid">
@@ -686,6 +855,7 @@
         if (!selectedOrder) return;
         const personName = document.getElementById('formPersonName').value.trim();
         const inspectorName = document.getElementById('formInspectorName').value.trim();
+        const rejectionReason = document.getElementById('formRejectionReason').value.trim();
         const fileInput = document.getElementById('formUpload');
         const autoOpen = document.getElementById('chkAutoOpenReport').checked;
         const sendEmail = document.getElementById('chkSendEmail').checked;
@@ -694,11 +864,27 @@
         const clientEmail = document.getElementById('formClientEmail').value.trim();
 
         const selectedIndices = Array.from(document.querySelectorAll('.item-checkbox:checked')).map(cb => parseInt(cb.value, 10));
-        if (selectedIndices.length === 0) return alert("Please select at least one item to save in this report.");
+        if (selectedIndices.length === 0) return alert("Please select at least one item.");
         if (!personName) return alert("Please enter your name in 'Person's Name' at the top.");
         if (!inspectorName) return alert("Please enter the Inspector Name.");
 
-        if (fileInput.files.length === 0) {
+        const itemsToSave = selectedIndices.map(i => {
+            const it = selectedOrder.itemList[i];
+            return {
+                ...it,
+                status: it.decision || "ACCEPTED"
+            };
+        });
+
+        const acceptedItems = itemsToSave.filter(x => x.status !== "REJECTED");
+        const rejectedItems = itemsToSave.filter(x => x.status === "REJECTED");
+
+        if (rejectedItems.length > 0 && !rejectionReason) {
+            document.getElementById('formRejectionReason').focus();
+            return alert("Please enter a Rejection Reason for the rejected item(s) so Godown knows what to fix.");
+        }
+
+        if (acceptedItems.length > 0 && fileInput.files.length === 0) {
             const proceedWithoutScan = confirm("No scanned signed file selected. Complete order and generate the Automated Inspection Report PDF?");
             if (!proceedWithoutScan) return;
         }
@@ -708,7 +894,9 @@
 
         statusMsg.style.display = "block";
         statusMsg.style.color = "#2b6cb0";
-        statusMsg.textContent = "Generating Automated Inspection Report & Saving... Please wait.";
+        statusMsg.textContent = rejectedItems.length > 0
+            ? `Saving Report & Sending ${rejectedItems.length} Rejected Item(s) Back to Godown Processing...`
+            : "Generating Automated Inspection Report & Saving... Please wait.";
         btnSave.disabled = true;
 
         try {
@@ -717,7 +905,6 @@
                 fileData = await readFileAsBase64(fileInput.files[0]);
             }
 
-            const itemsToSave = selectedIndices.map(i => selectedOrder.itemList[i]);
             rememberInspectorName(inspectorName);
 
             const res = await fetch(WEB_APP_URL, {
@@ -732,6 +919,7 @@
                         poDocLink: selectedOrder.poDocLink
                     },
                     selectedItems: itemsToSave,
+                    rejectionReason: rejectionReason,
                     fileData: fileData,
                     inspectorName: inspectorName,
                     personName: personName,
@@ -746,11 +934,16 @@
             if (!result.success) throw new Error(result.error || "Save failed");
 
             statusMsg.style.color = "#38a169";
-            statusMsg.textContent = "Completed & Automated Report Generated! " +
-                (sendEmail ? "(" + (result.emailNote || "") + ")" : "");
+            let doneMsg = `Saved! (${result.acceptedCount} Accepted`;
+            if (result.rejectedCount > 0) {
+                doneMsg += `, ${result.rejectedCount} Rejected sent back to Godown Processing`;
+            }
+            doneMsg += ")";
+            if (sendEmail) doneMsg += ` • ${result.emailNote || ""}`;
+            statusMsg.textContent = doneMsg;
 
-            if (autoOpen) {
-                generatePrintableReport(itemsToSave, inspectorName, personName, result.reportDate);
+            if (autoOpen && acceptedItems.length > 0) {
+                generatePrintableReport(acceptedItems, rejectedItems, rejectionReason, inspectorName, personName, result.reportDate);
             }
 
             setTimeout(() => { location.reload(); }, 1800);
@@ -764,7 +957,10 @@
 
     function shareWhatsApp() {
         if (!selectedOrder) return;
-        let msg = `*✅ Physical Inspection & Sign-off Completed*\n_${selectedOrder.timestamp}_\n\n`;
+        const accepted = (selectedOrder.itemList || []).filter(it => (it.status || "ACCEPTED") !== "REJECTED");
+        const rejected = (selectedOrder.itemList || []).filter(it => (it.status || "") === "REJECTED");
+
+        let msg = `*✅ Physical Inspection & Sign-off Update*\n_${selectedOrder.timestamp}_\n\n`;
         if (selectedOrder.orderId && selectedOrder.orderId !== "-") {
             msg += `*Order ID:* ${selectedOrder.orderId}\n`;
         }
@@ -773,14 +969,22 @@
         msg += `*Inspector Name:* ${selectedOrder.inspectorName || "-"}\n`;
         msg += `*Person's Name:* ${selectedOrder.personName || "-"}\n`;
 
-        if (selectedOrder.poDocLink && selectedOrder.poDocLink.startsWith("http")) {
-            msg += `*📄 PO Document:* ${selectedOrder.poDocLink}\n`;
+        if (accepted.length > 0) {
+            msg += `\n*✅ Accepted Items (${accepted.length}):*\n`;
+            accepted.forEach(it => {
+                msg += `• Heat: ${it.heat || '-'} | Plate: ${it.plate || '-'} | TC: ${it.tcNumber || '-'}\n`;
+            });
         }
 
-        msg += `\n*📦 Items Signed Off (${selectedOrder.itemList.length}):*\n`;
-        selectedOrder.itemList.forEach(it => {
-            msg += `• Heat: ${it.heat || '-'} | Plate: ${it.plate || '-'} | TC: ${it.tcNumber || '-'}\n`;
-        });
+        if (rejected.length > 0) {
+            msg += `\n*❌ Rejected & Returned to Godown (${rejected.length}):*\n`;
+            if (selectedOrder.rejectionReason && selectedOrder.rejectionReason !== "-") {
+                msg += `_Reason: ${selectedOrder.rejectionReason}_\n`;
+            }
+            rejected.forEach(it => {
+                msg += `• Old Heat: ${it.heat || '-'} | Old Plate: ${it.plate || '-'} (${it.size || '-'})\n`;
+            });
+        }
 
         if (selectedOrder.autoReportFile && selectedOrder.autoReportFile.startsWith("http")) {
             msg += `\n*📑 Automated Inspection Report (PDF):*\n${selectedOrder.autoReportFile}\n`;
