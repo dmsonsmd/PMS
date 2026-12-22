@@ -23,7 +23,6 @@
         .tab-btn { border: none; background: transparent; padding: 8px 16px; border-radius: 24px; font-size: 13px; font-weight: 600; color: var(--text-muted); cursor: pointer; transition: all 0.2s; }
         .tab-btn.active { background: #ffffff; color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.08); font-weight: 700; }
 
-        /* Search Bar */
         .search-bar {
             background: var(--card-bg);
             border: 1px solid var(--border);
@@ -207,7 +206,7 @@
 </div>
 
 <script>
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxcOmaEmkyzNi59Nw-gUn0CxrzY5lllZ1tuKDyjoDIVHKPS8nM1skaUdjotmMse2kc4Lg/exec";
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwuFergSWR_5J5e-jJJiRQLmrgZAjmTOavIUHajd8q-PyNt0ZST1vqMf3EgbpKWsYJFzg/exec";
 
     let pendingOrders = [];
     let completedOrders = [];
@@ -478,7 +477,6 @@
                 `;
                 container.appendChild(itemBox);
 
-                // Auto-open replacement Heat & Plate inputs for rejected rework items
                 if (item.isReworkItem) {
                     generatePlateInputs(i, 1, 1, true);
                 }
@@ -557,8 +555,8 @@
         }
 
         container.style.display = 'block';
-        const heatPlaceholder = isRework ? "New Heat Number *" : "Heat Number";
-        const platePlaceholder = isRework ? "New Plate Number *" : "Plate Number";
+        const heatPlaceholder = isRework ? "New Heat Number *" : "Heat Number *";
+        const platePlaceholder = isRework ? "New Plate Number *" : "Plate Number *";
         
         for (let p = 0; p < qty; p++) {
             const row = document.createElement('div');
@@ -621,8 +619,8 @@
                 for (let p = 0; p < pieces; p++) {
                     const heatVal = heatInputs[p].value.trim();
                     const plateVal = plateInputs[p].value.trim();
-                    if (sourceItem.isReworkItem && (!heatVal || !plateVal)) {
-                        throw new Error("Please enter both the New Heat Number and New Plate Number for the rejected item.");
+                    if (!heatVal || !plateVal) {
+                        throw new Error(`Please enter both Heat Number and Plate Number for Piece #${p + 1}.`);
                     }
                     let photoData = null;
                     if (fileInputs[p] && fileInputs[p].files && fileInputs[p].files.length > 0) {
