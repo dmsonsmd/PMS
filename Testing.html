@@ -33,7 +33,7 @@
         }
         .header-box h2 { margin: 0; font-size: 20px; font-weight: 700; color: var(--text-dark); }
 
-        .controls-right { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+        .controls-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
         .user-tag-box {
             display: flex;
             align-items: center;
@@ -53,6 +53,18 @@
             width: 140px;
             outline: none;
         }
+
+        .refresh-btn {
+            border: 1px solid #cbd5e0;
+            background: #ffffff;
+            color: var(--text-dark);
+            padding: 8px 13px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .refresh-btn:hover { background: #f8fafc; }
 
         .tab-group { display: flex; gap: 8px; background: #f1f5f9; padding: 4px; border-radius: 28px; }
         .tab-btn {
@@ -323,12 +335,13 @@
 
 <div class="container">
     <div class="header-box">
-        <h2>🧪 Lab Testing & Certification</h2>
+        <h2>🧪 Lab Testing &amp; Certification</h2>
         <div class="controls-right">
             <div class="user-tag-box">
                 <label>Logged By:</label>
                 <input type="text" id="formFilledBy" placeholder="Your Name" autocomplete="name">
             </div>
+            <button type="button" class="refresh-btn" onclick="loadData()">🔄 Refresh</button>
             <div class="tab-group">
                 <button class="tab-btn active" id="tabPending" onclick="switchTab('pending')">Pending Testing (<span id="pendingCount">0</span>)</button>
                 <button class="tab-btn" id="tabCompleted" onclick="switchTab('completed')">Completed / Logs (<span id="completedCount">0</span>)</button>
@@ -338,7 +351,7 @@
 
     <div class="search-bar">
         <span>🔍</span>
-        <input type="text" id="searchInput" placeholder="Search by Order ID, PO Number, Client, Lab Name, Test Type, Heat, or Plate..." oninput="handleSearch()">
+        <input type="text" id="searchInput" placeholder="Search by Order ID, PO Number, Client, Lab Name, Test Type, Grade, Size, Heat, or Plate..." oninput="handleSearch()">
         <button type="button" id="searchClearBtn" class="search-clear-btn" onclick="clearSearch()">✕ Clear</button>
     </div>
 
@@ -351,11 +364,12 @@
                     <th>Client Name</th>
                     <th>PO Date</th>
                     <th>Requirement</th>
+                    <th>Specs / Stage</th>
                     <th>Status / Items</th>
                 </tr>
             </thead>
             <tbody id="ordersTableBody">
-                <tr><td colspan="6" class="empty-hint">Loading testing orders...</td></tr>
+                <tr><td colspan="7" class="empty-hint">Loading testing orders...</td></tr>
             </tbody>
         </table>
     </div>
@@ -405,7 +419,6 @@
                 </div>
             </div>
 
-            <!-- Sample Sent Date + Challan Upload right beside it -->
             <div class="grid-row-2">
                 <div class="field-group">
                     <label>Sample Sent Date</label>
@@ -417,7 +430,6 @@
                 </div>
             </div>
 
-            <!-- Testing / Report Date + Lab Report Upload -->
             <div class="grid-row-2">
                 <div class="field-group">
                     <label>Testing / Report Date</label>
@@ -429,7 +441,6 @@
                 </div>
             </div>
 
-            <!-- 3 Email Notification Inputs -->
             <div class="email-section-box">
                 <div class="email-section-header">
                     <span class="email-section-title">✉️ Email Notification Details (Sends Full Order, Test, Item &amp; Document Info)</span>
@@ -473,8 +484,7 @@
 </div>
 
 <script>
-    // ⚠️ PASTE YOUR DEPLOYED TESTING.GS WEB APP URL HERE
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwfrDaajNlWqcH_26q_rIgUPHzYU547qvbWYAwOOV739Zfrh2inXR8pdx_yZeGDLJ42FQ/exec";
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxNPXDq8zrfM319mJwUYmcbvtt_G5r-uCfaYz1Mb7U8eXsuF0aBeYP2BZZDxQ5SYMaOCA/exec";
 
     let pendingOrders = [];
     let completedOrders = [];
@@ -491,11 +501,6 @@
         const today = new Date().toISOString().split('T')[0];
         document.getElementById('formReportDate').value = today;
 
-        if (WEB_APP_URL === "PASTE_YOUR_TESTING_WEB_APP_URL_HERE") {
-            document.getElementById('ordersTableBody').innerHTML =
-                `<tr><td colspan="6" class="empty-hint" style="color:#c53030;">Paste your deployed Testing Apps Script URL into <b>WEB_APP_URL</b> inside Testing.html to load data.</td></tr>`;
-            return;
-        }
         loadData();
     });
 
@@ -514,12 +519,14 @@
     });
 
     function loadData() {
+        document.getElementById('ordersTableBody').innerHTML =
+            `<tr><td colspan="7" class="empty-hint">Syncing latest testing orders...</td></tr>`;
         fetch(WEB_APP_URL)
             .then(res => res.json())
             .then(data => {
                 if (data.error) {
                     document.getElementById('ordersTableBody').innerHTML =
-                        `<tr><td colspan="6" style="color:red; text-align:center; padding:24px;">Server Error: ${data.error}</td></tr>`;
+                        `<tr><td colspan="7" style="color:red; text-align:center; padding:24px;">Server Error: ${data.error}</td></tr>`;
                     return;
                 }
                 pendingOrders = data.pending || [];
@@ -530,7 +537,7 @@
             })
             .catch(() => {
                 document.getElementById('ordersTableBody').innerHTML =
-                    `<tr><td colspan="6" style="color:red; text-align:center; padding:24px;">Failed to load data. Check your deployment URL and access permissions.</td></tr>`;
+                    `<tr><td colspan="7" style="color:red; text-align:center; padding:24px;">Failed to load data. Check your deployment URL and access permissions.</td></tr>`;
             });
     }
 
@@ -562,7 +569,7 @@
 
         return list.filter(ord => {
             const itemsTxt = (ord.itemList || []).map(it =>
-                `${it.itemId || ""} ${it.size || ""} ${it.grade || ""} ${it.heat || ""} ${it.plate || ""}`
+                `${it.itemId || ""} ${it.size || ""} ${it.grade || ""} ${it.make || ""} ${it.heat || ""} ${it.plate || ""}`
             ).join(" ");
             const hay = [
                 ord.orderId || "",
@@ -590,7 +597,7 @@
     function getTypeBadge(inspType) {
         const t = (inspType || "").toUpperCase();
         if (t.includes("INSPECTION") && t.includes("TESTING")) {
-            return `<span class="badge badge-both">INSPECTION & TESTING</span>`;
+            return `<span class="badge badge-both">INSPECTION &amp; TESTING</span>`;
         }
         return `<span class="badge badge-testing">${inspType || "TESTING"}</span>`;
     }
@@ -600,7 +607,7 @@
         const list = getFilteredList();
 
         if (list.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="6" class="empty-hint">No ${currentTab} testing records found.</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="7" class="empty-hint">No ${currentTab} testing records found.</td></tr>`;
             return;
         }
 
@@ -608,6 +615,11 @@
         list.forEach(order => {
             const tr = document.createElement('tr');
             if (selectedOrder === order) tr.classList.add('selected');
+
+            const firstItem = (order.itemList && order.itemList[0]) || {};
+            const specPreview = firstItem.grade
+                ? `${firstItem.grade} • ${firstItem.size || "-"}${order.itemList.length > 1 ? ` (+${order.itemList.length - 1})` : ""}`
+                : "-";
 
             const statusCol = currentTab === 'pending'
                 ? `<span style="color: var(--primary); font-weight:700;">${order.itemList.length} Item(s) Pending</span>`
@@ -619,6 +631,7 @@
                 <td>${order.client}</td>
                 <td>${order.poDate}</td>
                 <td>${getTypeBadge(order.inspectionType)}</td>
+                <td style="font-size:12px; color:#475569;">${specPreview}</td>
                 <td>${statusCol}</td>
             `;
             tr.onclick = () => selectOrder(order, tr);
