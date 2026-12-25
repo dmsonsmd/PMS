@@ -484,7 +484,7 @@
 </div>
 
 <script>
-    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxNPXDq8zrfM319mJwUYmcbvtt_G5r-uCfaYz1Mb7U8eXsuF0aBeYP2BZZDxQ5SYMaOCA/exec";
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxpXngrZgAP2rdEcnNj-0FRyYHtB_mhYXiAg8zkcdjRNRDS2BIL0Jn-37M5tLatNgPLVA/exec";
 
     let pendingOrders = [];
     let completedOrders = [];
@@ -521,7 +521,7 @@
     function loadData() {
         document.getElementById('ordersTableBody').innerHTML =
             `<tr><td colspan="7" class="empty-hint">Syncing latest testing orders...</td></tr>`;
-        fetch(WEB_APP_URL)
+        fetch(WEB_APP_URL + "?t=" + Date.now())
             .then(res => res.json())
             .then(data => {
                 if (data.error) {
